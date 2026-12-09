@@ -207,6 +207,12 @@ footer.site .flogo svg{width:38px;height:38px}
 .contactcard dt{font-size:14px;color:var(--soft)}
 .contactcard dd{margin:2px 0 0;font-weight:600}
 .aerial.vid .c1,.aerial.vid .c2{display:block}
+.legal .wrap{max-width:760px}
+.legal h2{font-size:24px;margin:34px 0 10px}
+.legal h2:first-child{margin-top:0}
+.legal p,.legal li{font-size:17px;line-height:1.6}
+.legal ul{padding-left:20px;margin:0 0 12px}
+.legal li{margin-bottom:8px}
 .shotgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
 .shotgrid figure{margin:0}
 .shotgrid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#c9b796}
