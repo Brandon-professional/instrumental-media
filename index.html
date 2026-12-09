@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instrumental Media</title>
-<meta name="claude:search" content="Home page draft for an aerial photo and video studio: a full-width looping dusk city aerial with the studio name and tagline over it, then cards leading to the real estate service page, the about page, the portfolio and contact. Menu button opens a side drawer. Terracotta and pool-blue colours with bold condensed headings. Also a landing page or drone business website.">
+<meta name="claude:search" content="Home page draft for an aerial photo and video studio, laid out as an about page: a portrait placeholder with the owner operator caption beside background text on the company, a focus section on real estate with a framed overhead drawing and a button to its page, and a collaboration form with name, contact info, project type, timing and comment. A menu button opens a drawer listing the service pages; the footer holds legal notices and the logo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/site.css">
@@ -21,34 +21,45 @@
 <div class="draft"><span><b>Draft for review.</b> Not public yet.</span><span>Dashed boxes like <span class="ph">this</span> are placeholders to fill before launch.</span></div>
 
 <header class="top"><div class="wrap">
-  <button class="iconbtn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <button class="iconbtn" id="menuBtn" type="button" aria-label="Open services menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <a class="brand" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#b5482a"/><circle cx="15" cy="15" r="8.5" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 2.4"/><circle cx="15" cy="15" r="3" fill="#35c3d4"/><path d="M15 3.5v5M15 21.5v5M3.5 15h5M21.5 15h5" stroke="#fff" stroke-width="2"/></svg>Instrumental Media</a>
   <a class="iconbtn" href="contact.html" aria-label="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
 </div></header>
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
-  <div class="dh"><span>Menu</span><button class="iconbtn" id="closeBtn" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <nav><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="real-estate.html">Real estate</a><a href="portfolio.html">Portfolio</a><a href="contact.html">Contact</a></nav>
+<aside class="drawer" id="drawer" aria-label="Services" aria-hidden="true">
+  <div class="dh"><span>Services</span><button class="iconbtn" id="closeBtn" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <nav><a href="real-estate.html">Real estate</a></nav>
   <a class="btn solid" href="real-estate.html#book">Book a shoot</a>
-  <p class="soon">More service pages will join this menu as each one launches.</p>
+  <p class="soon">More services will join this menu as each one launches.</p>
 </aside>
 
 <main>
-<section class="homehero band">
-  <video data-bg muted loop playsinline preload="metadata" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
-  <span class="credit">Stock footage: Advancer Drones on Pexels</span>
-  <div class="wrap">
-    <h1>Instrumental Media</h1>
-    <p class="tag">Engineered for results.</p>
-    <p>An aerial photo and video studio in Phoenix, Arizona.</p>
+<section class="band intro"><div class="wrap">
+  <figure class="portrait">
+    <div class="ph-photo"><span class="ph">Your photo</span><svg viewBox="0 0 200 210" aria-hidden="true"><circle cx="100" cy="70" r="46" fill="color-mix(in srgb,var(--soft) 45%,transparent)"/><path d="M14 210c6-62 44-92 86-92s80 30 86 92Z" fill="color-mix(in srgb,var(--soft) 45%,transparent)"/></svg></div>
+    <figcaption><b>Brandon Patterson</b><span>Owner operator</span></figcaption>
+  </figure>
+  <div>
+    <h1 style="font-size:clamp(36px,5vw,56px);margin-bottom:6px">Instrumental Media</h1>
+    <p class="tag" style="font-family:Archivo,sans-serif;font-stretch:80%;font-weight:700;font-size:22px;color:var(--rock)">Engineered for results.</p>
+    <p>Instrumental Media is an aerial photo and video studio based in Phoenix. I run it myself: I plan each flight, fly the shoot and edit every frame that goes out.</p>
+    <p>I came to this from physics and math, and from editing YouTube videos professionally. Both taught me the same habit: decide what the result has to do, then work back to the plan that gets there.</p>
+    <p>That's what "Engineered for results" means here. Every shoot starts with what the footage needs to do for you, and is judged against it when it's delivered.</p>
+    <p>Instrumental Media is a BPEnterprises company.</p>
+    <p class="copynote">Draft copy: rewrite in your own words.</p>
   </div>
-</section>
+</div></section>
 
-<section class="band"><div class="wrap">
-  <div class="head"><h2>What we do</h2><p>Each service has its own page. Real estate is first.</p></div>
-  <div class="svcnav">
-    <a class="svc" href="real-estate.html">
-      <div class="pic"><svg role="img" aria-label="Drawing: overhead view of a home lot with property lines" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<!-- Focus sections. Copy one per released service; add class "flip" to every second one so the picture alternates sides. -->
+<section class="band focus dash"><div class="wrap">
+  <div class="ftxt">
+    <p class="kicker">Focus 1</p>
+    <h2>Real estate</h2>
+    <p>Aerial photos and video for listing agents, real estate photographers and land sellers across the Phoenix metro. Lot and acreage shots can have the property lines drawn on.</p>
+    <p>Every address gets an airspace check before it's booked, and files arrive edited and sized for MLS and social.</p>
+    <a class="btn solid" href="real-estate.html">To the real estate page</a>
+  </div>
+  <div class="frame"><div class="pic vidpic"><svg viewBox="420 0 760 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     
     <rect width="1600" height="600" fill="#cbb995"/>
     <!-- street -->
@@ -90,22 +101,28 @@
         <g fill="#fff" opacity=".55"><circle cx="-26" cy="-14" r="12"/><circle cx="26" cy="-14" r="12"/><circle cx="-26" cy="14" r="12"/><circle cx="26" cy="14" r="12"/></g>
       </g>
     </g>
-  </svg></div>
-      <div class="txt"><h3>Real estate</h3><p>Edited drone photos and video for listing agents, photographers and land sellers. From $149 a property.</p><span class="go">Explore real estate &#8594;</span></div>
-    </a>
-    <div class="side">
-      <a href="about.html"><h3>About</h3><p>Who runs the studio and how the work gets made.</p></a>
-      <a href="portfolio.html"><h3>Portfolio</h3><p>The planned January shoots, and finished work as it lands.</p></a>
-      <a href="contact.html"><h3>Contact</h3><p>General questions and new projects.</p></a>
-    </div>
-  </div>
+  </svg><video data-bg muted loop playsinline preload="metadata" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video><span class="credit">Stock footage: Advancer Drones on Pexels</span></div></div>
+</div></section>
+
+<section class="band collab dash"><div class="wrap">
+  <h2>Collaboration</h2>
+  <p class="lede">Do you want to collaborate on a project? Tell me who you are and what you have in mind, and I'll get back to you.</p>
+  <form class="fields" data-msg="Preview only: nothing was sent. On the live site this goes to the business inbox." novalidate>
+    <label>Name<input type="text" autocomplete="name"></label>
+    <label>Project type<select><option>Real estate</option><option>Something else</option></select></label>
+    <label>Contact info<input type="text" placeholder="Email or phone"></label>
+    <label>Timing<input type="text" placeholder="When you need it"></label>
+    <label class="full">Comment<textarea placeholder="What's the project?"></textarea></label>
+    <div class="send"><button class="btn solid" type="submit">Send</button></div>
+    <p class="note" role="status"></p>
+  </form>
 </div></section>
 </main>
 
 <footer class="site band" style="padding-block:28px"><div class="wrap">
   <div>
     <h3>Instrumental Media</h3>
-    <ul><li>A BPEnterprises company. Phoenix, Arizona.</li><li><span class="ph">Business phone</span> <span class="ph">Business email</span></li></ul>
+    <ul><li>A BPEnterprises company. Phoenix, Arizona.</li><li><a href="portfolio.html">Portfolio</a> &middot; <a href="contact.html">Contact</a></li><li><span class="ph">Business phone</span> <span class="ph">Business email</span></li></ul>
   </div>
   <div>
     <h3>Legal</h3>

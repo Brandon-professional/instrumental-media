@@ -1,9 +1,9 @@
 /* VOICE a confident local studio site, clean and exact
    IDEA an aerial survey sheet: top-down views, flight paths, measured lot lines
-   PICTURE the dusk aerial loop on the home page; the overhead lot drawing on service pages
+   PICTURE the dusk aerial loop framed beside each focus; the overhead lot drawing on service pages
    COLOUR white ground, ink, red-rock terracotta, pool turquoise, survey orange lines
    TYPE Archivo condensed 800 + Inter
-   LAYOUT menu button, centred wordmark and person icon on every page; pages added as services launch */
+   LAYOUT home is the about page; menu button lists service pages only, added as each launches */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#10171c);--ink:light-dark(#14212b,#eef2f3);--soft:light-dark(#53616b,#a9b6bd);--rock:light-dark(#b5482a,#c4553a);--rockdeep:light-dark(#8f3519,#9e3f25);--pool:light-dark(#0f9fb3,#35c3d4);--line:light-dark(#dfe5e8,#26323a);--panel:light-dark(#f3f6f7,#172128);--ph:light-dark(#b5482a,#ff8a68)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -183,6 +183,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 .frame{border:2px solid var(--ink);border-radius:14px;padding:10px;outline:2px solid var(--line);outline-offset:6px}
 .frame .pic{border-radius:8px;overflow:hidden;background:#cbb995;aspect-ratio:4/3}
 .frame .pic svg{width:100%;height:100%;display:block}
+.vidpic{position:relative}
+.vidpic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.vidpic video.on{opacity:1}
+.vidpic.vid .credit{display:block;right:8px;bottom:8px}
 .collab .wrap{max-width:880px}
 .collab h2{text-align:center}
 .collab .lede{text-align:center;margin:10px auto 26px;color:var(--soft)}
