@@ -1,13 +1,31 @@
-# Instrumental Media website
+# Instrumental Media website (draft)
 
-Draft site for Instrumental Media, a BPEnterprises company. Private until launch.
+Static site for Instrumental Media, a BPEnterprises company. Not live yet.
 
-## Files
-- `index.html`: the whole site (one page: home, services, work, about, booking, questions).
-- `assets/hero.mp4`: the looping aerial video at the top. If it's missing, the illustrated aerial shows instead.
+## Pages
+
+| File | URL on a host with clean URLs | Purpose |
+| --- | --- | --- |
+| index.html | / | Corporate identity and service navigation |
+| about.html | /about | Company background, the owner operator, focus areas, collaboration form |
+| real-estate.html | /real-estate | Convert real estate professionals: pricing, how a shoot works, booking |
+| portfolio.html | /portfolio | Capabilities and past work (planned January shoots for now) |
+| contact.html | /contact | General business inquiries |
+
+Planned, added only when each service launches: /film-production, /commercial, /originals.
+
+Shared files: `css/site.css`, `js/site.js`, and `assets/hero.mp4` (the home page's background loop).
+
+## Adding a service page
+
+1. Copy real-estate.html as the starting point.
+2. Add the page to the menu drawer on every page.
+3. On about.html, copy the Focus section for it; give every second one the class `flip` so the picture alternates sides.
+4. Add a card for it under "What we do" on the home page.
 
 ## Before launch
-- Fill every dashed placeholder: phone, email, hours, cities served, delivery turnaround, domain.
-- Add the FAA Part 107 certificate and insurance only once you have them.
-- Replace the stock clip with your own footage, or keep the stock credit visible.
-- Point the booking button at the Square Appointments booking page.
+
+- Fill every dashed placeholder (photo, phone, email, hours, legal notices, copyright).
+- Add the Part 107 certificate and insurance only once they're actually held.
+- Replace the stock clip with your own footage, or keep its credit line.
+- Point the booking button at the Square booking page, and the other forms at the business inbox.

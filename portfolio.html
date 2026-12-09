@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio | Instrumental Media</title>
+<meta name="claude:search" content="Portfolio page draft for an aerial photo and video studio: a sideways-scrolling reel of five illustrated tiles for the planned shoots (home listing, construction site, commercial building, vacant lot with property lines, neighbourhood reel), each marked January. Menu button opens a side drawer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <linearGradient id="pool" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fe6f0"/><stop offset="1" stop-color="#119db3"/></linearGradient>
+      <linearGradient id="roof" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9d2c4"/><stop offset="1" stop-color="#b9ae9b"/></linearGradient>
+      <linearGradient id="roofb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c46a4a"/><stop offset="1" stop-color="#9c4a30"/></linearGradient>
+      <g id="shrub"><circle cx="4" cy="5" r="15" fill="#000" opacity=".16"/><circle r="15" fill="#6f8a4a"/><circle cx="-4" cy="-4" r="8" fill="#8fa95f"/></g>
+      <g id="palm"><circle cx="8" cy="9" r="26" fill="#000" opacity=".16"/><g fill="#5c7d3a"><path d="M0 0L-26-6-24 4Z"/><path d="M0 0L24-10 26 2Z"/><path d="M0 0L-8 26 4 25Z"/><path d="M0 0L-18 20-10 24Z"/><path d="M0 0L14 22 20 16Z"/><path d="M0 0L-6-26 6-25Z"/><path d="M0 0L16-20 22-14Z"/><path d="M0 0L-20-16-14-22Z"/></g><circle r="5" fill="#3f5a28"/></g>
+      <g id="nhouse"><rect x="-90" y="-60" width="180" height="120" fill="#000" opacity=".15" transform="translate(10 10)"/><rect x="-90" y="-60" width="180" height="120" fill="url(#roofb)"/><path d="M-90-60L-30 0H30L90-60M-90 60L-30 0M90 60L30 0" stroke="#7d3822" stroke-width="3" fill="none"/></g>
+    </defs></svg>
+<div class="draft"><span><b>Draft for review.</b> Not public yet.</span><span>Dashed boxes like <span class="ph">this</span> are placeholders to fill before launch.</span></div>
+
+<header class="top"><div class="wrap">
+  <button class="iconbtn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#b5482a"/><circle cx="15" cy="15" r="8.5" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 2.4"/><circle cx="15" cy="15" r="3" fill="#35c3d4"/><path d="M15 3.5v5M15 21.5v5M3.5 15h5M21.5 15h5" stroke="#fff" stroke-width="2"/></svg>Instrumental Media</a>
+  <a class="iconbtn" href="contact.html" aria-label="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+</div></header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="dh"><span>Menu</span><button class="iconbtn" id="closeBtn" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <nav><a href="index.html">Home</a><a href="about.html">About</a><a href="real-estate.html">Real estate</a><a href="portfolio.html" aria-current="page">Portfolio</a><a href="contact.html">Contact</a></nav>
+  <a class="btn solid" href="real-estate.html#book">Book a shoot</a>
+  <p class="soon">More service pages will join this menu as each one launches.</p>
+</aside>
+
+<main>
+<section class="band pagehead"><div class="wrap">
+  <h1>Portfolio</h1>
+  <p>Portfolio shoots fly in January. These are the five planned sets; each tile becomes real work as it's delivered.</p>
+</div></section>
+<section class="band work"><div class="wrap">
+  <div class="head"><h2>Planned sets</h2>
+    <div class="arrows"><button type="button" id="prev" aria-label="Previous">&#8592;</button><button type="button" id="next" aria-label="Next">&#8594;</button></div></div>
+  <div class="reel" id="reel">
+    <article class="tile"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#cbb995"/><rect y="230" width="400" height="70" fill="#4c5358"/><rect x="90" y="70" width="220" height="120" fill="url(#roof)"/><path d="M90 70L150 130H250L310 70M90 190L150 130M310 190L250 130" stroke="#a19681" stroke-width="3" fill="none"/><rect x="140" y="24" width="120" height="40" rx="14" fill="url(#pool)" stroke="#f4f1ea" stroke-width="4"/><use href="#palm" x="60" y="60"/><use href="#shrub" x="340" y="200"/></svg><div><h3>Home listing</h3><p>Photos and video for a Phoenix listing. <span class="ph">January</span></p></div></article>
+    <article class="tile"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#b7a684"/><rect x="60" y="60" width="280" height="180" fill="#c9c5bd"/><g stroke="#8b8780" stroke-width="2"><path d="M60 120H340M60 180H340M130 60V240M200 60V240M270 60V240"/></g><rect x="70" y="190" width="70" height="40" fill="#e8c547"/><rect x="250" y="80" width="80" height="30" fill="#e8c547"/><rect x="300" y="200" width="20" height="90" fill="#7d7a73"/></svg><div><h3>Construction site</h3><p>Progress aerials of a concrete job. <span class="ph">January</span></p></div></article>
+    <article class="tile"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#a9aaa6"/><g fill="#fff" opacity=".7"><path d="M40 40v220M80 40v220M320 40v220M360 40v220" stroke="#fff" stroke-width="2"/></g><rect x="120" y="50" width="170" height="200" fill="#000" opacity=".15" transform="translate(10 10)"/><rect x="120" y="50" width="170" height="200" fill="#e3e5e6"/><rect x="150" y="80" width="40" height="30" fill="#9aa3a8"/><rect x="220" y="160" width="50" height="40" fill="#9aa3a8"/><use href="#shrub" x="100" y="270"/><use href="#shrub" x="310" y="270"/></svg><div><h3>Commercial building</h3><p>Exterior aerials for a lease or sale. <span class="ph">January</span></p></div></article>
+    <article class="tile"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#d1bf99"/><g opacity=".5"><use href="#shrub" x="60" y="60"/><use href="#shrub" x="300" y="90"/><use href="#shrub" x="180" y="230"/><use href="#shrub" x="340" y="250"/></g><path d="M70 50L330 70 350 240 50 250Z" fill="none" stroke="#ff6a2b" stroke-width="5" stroke-dasharray="16 9"/><g fill="#ff6a2b"><circle cx="70" cy="50" r="7"/><circle cx="330" cy="70" r="7"/><circle cx="350" cy="240" r="7"/><circle cx="50" cy="250" r="7"/></g></svg><div><h3>Vacant lot</h3><p>Land aerials with property lines drawn on. <span class="ph">January</span></p></div></article>
+    <article class="tile"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#7f9a5a"/><rect x="120" y="80" width="160" height="90" rx="30" fill="url(#pool)" stroke="#f4f1ea" stroke-width="6"/><path d="M0 250H400" stroke="#4c5358" stroke-width="40"/><rect x="40" y="40" width="50" height="160" fill="#d8cdb6"/><use href="#palm" x="330" y="70"/><use href="#palm" x="320" y="180"/><use href="#shrub" x="100" y="220"/></svg><div><h3>Neighbourhood reel</h3><p>Pools, parks and amenities around a listing. <span class="ph">January</span></p></div></article>
+  </div>
+
+</div></section>
+</main>
+
+<footer class="site band" style="padding-block:28px"><div class="wrap">
+  <div>
+    <h3>Instrumental Media</h3>
+    <ul><li>A BPEnterprises company. Phoenix, Arizona.</li><li><span class="ph">Business phone</span> <span class="ph">Business email</span></li></ul>
+  </div>
+  <div>
+    <h3>Legal</h3>
+    <ul><li><span class="ph">Privacy policy</span> <span class="ph">Terms of service</span></li><li><span class="ph">Copyright line</span></li><li>FAA Part 107 certificate <span class="ph">Add once issued</span></li></ul>
+  </div>
+  <a class="flogo" href="index.html" aria-label="Instrumental Media home"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#b5482a"/><circle cx="15" cy="15" r="8.5" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 2.4"/><circle cx="15" cy="15" r="3" fill="#35c3d4"/><path d="M15 3.5v5M15 21.5v5M3.5 15h5M21.5 15h5" stroke="#fff" stroke-width="2"/></svg></a>
+</div></footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>
