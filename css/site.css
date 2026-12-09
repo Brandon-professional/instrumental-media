@@ -206,6 +206,14 @@ footer.site .flogo svg{width:38px;height:38px}
 .contactcard dl{margin:0;display:grid;gap:14px}
 .contactcard dt{font-size:14px;color:var(--soft)}
 .contactcard dd{margin:2px 0 0;font-weight:600}
+.aerial.vid .c1,.aerial.vid .c2{display:block}
+.shotgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.shotgrid figure{margin:0}
+.shotgrid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#c9b796}
+.shotgrid figcaption{margin-top:10px;font-size:15px}
+.shotgrid figcaption b{display:block;font-size:17px;margin-bottom:2px}
+.shotgrid figcaption small{display:block;margin-top:6px;font-size:13px;color:var(--soft)}
+@media (max-width:760px){.shotgrid{grid-template-columns:1fr}}
 .contactcard dd .sub{display:block;margin-top:4px;font-weight:400;font-size:14px;color:var(--soft)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
 @media(max-width:760px){.svcnav,.intro .wrap,.focus .wrap,.contactgrid{grid-template-columns:minmax(0,1fr)}.focus.flip .wrap>.ftxt{order:0}.portrait{max-width:260px}footer.site .wrap{grid-template-columns:minmax(0,1fr)}}
