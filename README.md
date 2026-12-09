@@ -1,6 +1,6 @@
 # Instrumental Media website (draft)
 
-Static site for Instrumental Media, a BPEnterprises company. Not live yet.
+Static site for Instrumental Media. Not live yet.
 
 ## Pages
 
@@ -23,7 +23,7 @@ Shared files: `css/site.css`, `js/site.js`, and `assets/hero.mp4` (the home page
 
 ## Before launch
 
-- Fill every dashed placeholder (email, hours, legal notices, copyright).
+- Fill every dashed placeholder (hours, legal notices, copyright).
 - Add the Part 107 certificate and insurance only once they're actually held.
 - Replace the stock clip with your own footage, or keep its credit line.
 - Point the booking button at the Square booking page, and the other forms at the business inbox.
