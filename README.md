@@ -13,7 +13,11 @@ Static site for Instrumental Media. Not live yet.
 
 The menu button lists service pages only. Planned, added only when each service launches: /film-production, /commercial, /originals. Portfolio and Contact are linked from the footer, and the person icon opens Contact.
 
-Shared files: `css/site.css`, `js/site.js`, and `assets/hero.mp4` (the home page's background loop).
+Shared files: `css/site.css`, `js/site.js`, `assets/hero.mp4` (the background loop), `assets/headshot.jpg`.
+
+## Logo
+
+The IM monogram lives in `assets/logo/`: `im-mark.svg` (full colour), `im-mark-ink.svg` and `im-mark-white.svg` (one colour), `im-mark-1024.png` for social avatars, plus the browser icons (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`). Colours: terracotta #b5482a, ink #14212b, pool #35c3d4. Wordmark type: Archivo condensed, weight 800.
 
 ## Adding a service page
 
