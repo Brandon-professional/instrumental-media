@@ -66,6 +66,8 @@
   const active = (i, t) => included(i, t) || extras.has(i);
   function cards() {
     const f = long();
+    $("standard").textContent =
+      "Standard turnaround is " + (f ? "5" : "3") + " business days.";
     $("scope").textContent =
       (f
         ? "Up to 15 finished minutes and 60 minutes of footage (3 hours for Epic)."
@@ -170,7 +172,11 @@
     if (rawCharge) rows.push(["Extra footage", cash(rawCharge)]);
     let subtotal = cents((unit + lengthCharge + rawCharge) * qty);
     if (qty > 1) rows.push([qty + " shorts", cash(subtotal)]);
-    if (qty >= 5) {
+    if ($("founding").checked) {
+      const off = cents(subtotal * 0.2);
+      subtotal = cents(subtotal - off);
+      rows.push(["Founding rate (20%, pending confirmation)", "−" + cash(off)]);
+    } else if (qty >= 5) {
       const off = cents(subtotal * 0.15);
       subtotal = cents(subtotal - off);
       rows.push(["Volume discount (15%)", "−" + cash(off)]);
@@ -196,8 +202,15 @@
     const extra = integer("extra", 0),
       fee = extra * (f ? 45 : 15);
     if (extra) rows.push([rounds(extra) + " added", cash(fee)]);
+    const total = cents(subtotal + fee);
+    const deposit =
+      total >= 300
+        ? Math.ceil(Math.round(total * 100) / 2) / 100
+        : Math.min(50, total);
     return {
-      total: cents(subtotal + fee),
+      total,
+      deposit,
+      balance: cents(total - deposit),
       points,
       limit,
       rows,
@@ -261,6 +274,16 @@
       q.points +
       " points" +
       (q.extra ? " + " + rounds(q.extra) + " purchased" : "");
+    const timing = $("rush").checked
+      ? f
+        ? "48 hours"
+        : "24 hours"
+      : f
+        ? "5 business days"
+        : "3 business days";
+    const payment = q.manual
+      ? "Deposit confirmed after footage review"
+      : cash(q.deposit) + " at booking · " + cash(q.balance) + " on delivery";
     $("live").innerHTML =
       "<strong>" +
       cash(q.total) +
@@ -268,7 +291,11 @@
       (q.manual ? " + footage quote" : "") +
       "<b>" +
       summary +
-      "</b>";
+      "</b><small>" +
+      payment +
+      "</small><small>Turnaround · " +
+      timing +
+      "</small>";
     suggest(q);
     const brief = [
       "Please confirm my editing quote.",
@@ -281,6 +308,9 @@
       f && bundle ? $("moments").options[bundle.moments].text : "",
       summary,
       "Estimate " + cash(q.total) + (q.manual ? " plus footage review" : ""),
+      payment,
+      "Turnaround · " + timing,
+      "Revision requests within 14 days of delivery.",
       $("notes").value,
     ];
     $("email").href =
@@ -378,7 +408,7 @@
   $("length").onchange = () => {
     if (long()) offer();
   };
-  for (const id of ["qty", "raw", "extra", "notes", "rush"])
+  for (const id of ["qty", "raw", "extra", "notes", "rush", "founding"])
     $(id).oninput = render;
   $("bundle").onclick = openBundle;
   $("shortTier").onchange = preview;
