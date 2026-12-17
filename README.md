@@ -32,3 +32,16 @@ The IM monogram lives in `assets/logo/`: `im-mark.svg` (full colour), `im-mark-i
 - Add the Part 107 certificate and insurance only once they're actually held.
 - Replace the stock clip with your own footage, or keep its credit line.
 - Point the booking button at the Square booking page, and the other forms at the business inbox.
+
+## Progressive disclosure
+
+Keep prices, primary actions, payment and cancellation terms visible. Write optional detail as ordinary, fully visible HTML so it also works without JavaScript. Use the shared site stylesheet and load js/site.js after the markup.
+
+    <div id="delivery-details" data-disclose="See details">...</div>
+
+For a question or title, use a plain heading immediately followed by the panel.
+
+    <h3>How do I get my files?</h3>
+    <div id="delivery" data-disclose data-heading>...</div>
+
+Use stable unique IDs for deep links. Direct links open the target and its parent panels. Add data-expand-section to a section when linking to it should reveal its contents too. For dynamically inserted panels call disclosures.init(container). Leave primary actions outside the panel. Check keyboard interaction, reduced motion and the expanded page without scripts before publishing.

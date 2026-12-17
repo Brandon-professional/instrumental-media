@@ -35,6 +35,7 @@
   <a class="btn solid" href="real-estate.html#book">Book a shoot</a>
   <p class="soon">More services will join this menu as each one launches.</p>
 </aside>
+<noscript><nav class="wrap" aria-label="Services"><a href="real-estate.html">Real estate</a> · <a href="video-editing.html">Video editing</a></nav></noscript>
 
 <main>
 <header class="hero band"><div class="wrap">
@@ -115,21 +116,21 @@
       <h3>Aerial photos</h3>
       <div class="price">$149</div>
       <div class="found">Founding rate $125</div>
-      <ul><li>12 to 16 edited aerial photos</li><li>Home, lot and neighbourhood angles</li><li>Sized for MLS and social</li></ul>
+      <div id="aerial-photos" data-disclose="See what's included"><ul><li>12 to 16 edited aerial photos</li><li>Home, lot and neighbourhood angles</li><li>Sized for MLS and social</li></ul></div>
       <a class="btn" href="#book" data-svc="Aerial photos">Book photos</a>
     </article>
     <article class="pkg pick">
       <h3>Photos + video</h3>
       <div class="price">$275</div>
       <div class="found">Founding rate $250</div>
-      <ul><li>Everything in the photo package</li><li>45 to 60 second edited aerial video</li><li>Horizontal cut plus a vertical cut for social</li></ul>
+      <div id="aerial-both" data-disclose="See what's included"><ul><li>Everything in the photo package</li><li>45 to 60 second edited aerial video</li><li>Horizontal cut plus a vertical cut for social</li></ul></div>
       <a class="btn solid" href="#book" data-svc="Photos + video">Book both</a>
     </article>
     <article class="pkg">
       <h3>Aerial video</h3>
       <div class="price">$179</div>
       <div class="found">Founding rate $175</div>
-      <ul><li>45 to 60 second edited aerial video</li><li>Horizontal plus a vertical cut</li><li>Ready for MLS and social</li></ul>
+      <div id="aerial-video" data-disclose="See what's included"><ul><li>45 to 60 second edited aerial video</li><li>Horizontal plus a vertical cut</li><li>Ready for MLS and social</li></ul></div>
       <a class="btn" href="#book" data-svc="Aerial video">Book video</a>
     </article>
   </div>
@@ -137,25 +138,26 @@
     <div class="small"><h3>Property lines</h3><div class="p">$25 <small style="font-size:16px">an image</small></div><p>Lot lines drawn on any aerial photo, for land and lot listings. Add to any package.</p></div>
     <div class="small"><h3>For photographers</h3><div class="p">Wholesale</div><p>Aerials for real estate photographers who don't fly, delivered under your brand. Ask for rates.</p></div>
   </div>
-  <div class="offer"><b>Founding client rate</b><span>The first five clients pay $125 for photos, $175 for video or $250 for both.</span></div>
+  <div class="offer"><h3>Founding client rate</h3><div data-disclose data-heading id="founding-rate"><span>The first five clients pay $125 for photos, $175 for video or $250 for both.</span></div></div>
 </div></section>
 
-<section class="band launch" id="listing-launch"><div class="wrap pkg pick">
+<section class="band launch" id="listing-launch" data-expand-section><div class="wrap pkg pick">
 <div><h2>Listing Launch Bundle</h2>
 <p>Add professional editing and social reels to your aerial shoot.</p>
-<ul>
+<div id="launch-contents" data-disclose="What's included"><ul>
 <li>Aerial photos and video of one property ($275 value).</li>
 <li>A 60–90 second horizontal Pro listing video and a vertical cut. Includes licensed music, color grading, the property address, 3–5 feature callouts and an agent-branded end card.</li>
 <li>Three vertical Engaging reels, 15–30 seconds each.</li>
-<li>Three revision rounds shared across the bundle. Extra rounds are $45 each.</li>
-</ul></div>
+<li>Three revision rounds shared across the bundle.</li>
+</ul></div></div>
 <div><h3>$499 <s>$589</s></h3><p>Save $90 compared with buying separately.</p>
 <p><b>$449 for the first five clients</b><br>Save $140 at the founding rate.</p>
+<p>Extra rounds are $45 each.</p>
 <a class="btn solid" href="#book" data-svc="Listing Launch Bundle">Book the bundle</a>
 <a href="video-editing.html#listing-launch">Explore video editing</a></div></div></section>
 <section class="band" style="padding-top:0"><div class="wrap">
-  <div class="head"><h2>How a shoot works</h2></div>
-  <div class="route">
+  <h2>How a shoot works</h2>
+  <div class="route" id="how-a-shoot-works" data-disclose data-heading>
     <div class="stop"><h3>Book online</h3><p>Pick a package and enter the property address, at least 48 hours ahead.</p></div>
     <div class="stop"><h3>Airspace check</h3><p>Every address is checked, and FAA authorization requested where needed, before the shoot is confirmed.</p></div>
     <div class="stop"><h3>Fly and edit</h3><p>Flown on site, then edited by a professional video editor.</p></div>
@@ -183,7 +185,7 @@
 <section class="band book" id="book"><div class="wrap">
   <div>
     <div class="head"><div><h2>Book a shoot</h2><p style="margin-top:8px">Pick a package, give the address and a day that works. You'll get a confirmation once the airspace is cleared.</p></div></div>
-    <form class="fields" data-msg="Preview only: nothing was sent. On the live site this button opens the Square booking page." novalidate>
+    <p>A $50 deposit is taken through Square when you book. It covers the airspace check and setup for your shoot. The rest is due on delivery, also through Square.</p><p>You can cancel or move a shoot at no charge up to 24 hours before it starts, and your deposit is refunded. If you cancel within 24 hours of the shoot, or we can't get onto the property at the booked time, the deposit is kept.</p><form class="fields" data-msg="Preview only: nothing was sent. On the live site this button opens the Square booking page." novalidate>
       <label>Package<select id="svc"><option>Aerial photos</option><option>Aerial video</option><option>Photos + video</option><option>Listing Launch Bundle</option></select></label>
       <label>Preferred date<input id="date" type="date"></label>
       <label class="full" style="grid-column:1/-1">Property address<input type="text" autocomplete="street-address" placeholder="Street, city"></label>
@@ -205,11 +207,11 @@
 
 <section class="band"><div class="wrap">
   <div class="head"><h2>Questions</h2></div>
-  <div class="faq">
-    <div><h3>Can you fly near Sky Harbor?</h3><p>Much of Phoenix is controlled airspace. Each address is checked before the shoot is confirmed, and FAA authorization is requested where it's required. A few spots can't be flown; you'll hear that before anything is booked.</p></div>
-    <div><h3>How much notice do you need?</h3><p>At least 48 hours, so there's time for the airspace check.</p></div>
-    <div><h3>How do I get my files?</h3><p>Through a private online gallery link, sized for MLS, websites and social.</p></div>
-    <div><h3>Do you work with photographers?</h3><p>Yes. Photographers who don't fly can add our aerials to their own packages, delivered under their brand.</p></div>
+  <div class="faq" id="faq" data-expand-section>
+    <div><h3>Can you fly near Sky Harbor?</h3><div id="sky-harbor" data-disclose="" data-heading><p>Much of Phoenix is controlled airspace. Each address is checked before the shoot is confirmed, and FAA authorization is requested where it's required. A few spots can't be flown; you'll hear that before anything is booked.</p></div></div>
+    <div><h3>How much notice do you need?</h3><div id="notice" data-disclose="" data-heading><p>At least 48 hours, so there's time for the airspace check.</p></div></div>
+    <div><h3>How do I get my files?</h3><div id="files" data-disclose="" data-heading><p>Through a private online gallery link, sized for MLS, websites and social.</p></div></div>
+    <div><h3>Do you work with photographers?</h3><div id="photographers" data-disclose="" data-heading><p>Yes. Photographers who don't fly can add our aerials to their own packages, delivered under their brand.</p></div></div>
   </div>
 </div></section>
 

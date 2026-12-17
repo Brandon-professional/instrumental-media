@@ -15,7 +15,7 @@
   // Portfolio reel
   const reel=document.getElementById('reel');
   if(reel){
-    const step=k=>{const t=reel.querySelector('.tile');const w=t?t.getBoundingClientRect().width+16:300;reel.scrollBy({left:k*w,behavior:'smooth'})};
+    const step=k=>{const t=reel.querySelector('.tile');const w=t?t.getBoundingClientRect().width+16:300;reel.scrollBy({left:k*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})};
     document.getElementById('prev').addEventListener('click',()=>step(-1));
     document.getElementById('next').addEventListener('click',()=>step(1));
     reel.tabIndex=0;
@@ -31,3 +31,86 @@
 }
 
 if(new URLSearchParams(location.search).get("package")==="launch" && document.getElementById("svc")) document.getElementById("svc").value="Listing Launch Bundle";
+
+// Mark supplemental content with id and data-disclose. HTML remains readable without JS.
+window.disclosures = (() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const animations = new WeakMap();
+  function set(panel, open, animate = true) {
+    const previous = animations.get(panel);
+    const start = panel.getBoundingClientRect().height;
+    previous?.cancel();animations.delete(panel);
+    document.querySelectorAll('[data-opens="'+panel.id+'"]').forEach(button=>{
+      button.setAttribute("aria-expanded",String(open));
+    });
+    panel.hidden = !open;
+    if (!animate || reduce.matches || !panel.animate || (!start && !open)) return;
+    panel.hidden = false;
+    const end = open ? panel.getBoundingClientRect().height : 0;
+    const motion = panel.animate(
+      [{height:start+"px",overflow:"clip"},{height:end+"px",overflow:"clip"}],
+      {duration:180,easing:"ease-out"}
+    );
+    animations.set(panel,motion);
+    motion.onfinish=()=>{
+      if(animations.get(panel)!==motion)return;
+      panel.hidden=!open;
+      animations.delete(panel);
+    };
+  }
+  function init(root=document){
+    for (const panel of root.querySelectorAll("[data-disclose]:not([data-ready])")){
+      panel.dataset.ready="";
+      let buttons = [...document.querySelectorAll('[data-opens="'+panel.id+'"]')];
+      if(!buttons.length){
+        const button=document.createElement("button");
+        button.type="button";
+        button.className="disclose";
+        button.dataset.opens=panel.id;
+        if(panel.hasAttribute("data-heading")){
+          const heading=panel.previousElementSibling;
+          button.textContent=heading.textContent;
+          heading.replaceChildren(button);
+        } else {
+          button.textContent=panel.dataset.disclose;
+          panel.before(button);
+        }
+        buttons=[button];
+      }
+      for(const button of buttons){
+        button.setAttribute("aria-controls",panel.id);
+        button.hidden=false;
+        if(!button.hasAttribute("data-reveal"))button.addEventListener("click",()=>{
+          const open=button.getAttribute("aria-expanded")!=="true";
+          if(!open && panel.contains(button)){
+            const outside=[...buttons].find(b=>!panel.contains(b)&&!b.closest(".hero"));
+            outside?.focus({preventScroll:true});
+            outside?.scrollIntoView({block:"nearest"});
+          }
+          set(panel,open);
+        });
+      }
+      set(panel,false,false);
+    }
+  }
+  function revealHash(){
+    const target=document.getElementById(location.hash.slice(1));
+    if(!target)return;
+    let changed=false;
+    for(let el=target;el;el=el.parentElement){
+      if(el.hasAttribute("data-disclose") && el.hidden){set(el,true,false);changed=true}
+    }
+    for(const panel of target.querySelectorAll("[data-disclose]")){
+      if(panel.hidden && target.hasAttribute("data-expand-section")){set(panel,true,false);changed=true}
+    }
+    if(changed)target.scrollIntoView({behavior:"instant",block:"start"});
+  }
+  init();
+  addEventListener("DOMContentLoaded",revealHash);
+  addEventListener("hashchange",revealHash);
+  document.addEventListener("click",event=>{
+    const anchor=event.target.closest("a[href]");
+    if(anchor && anchor.href===location.href && location.hash)revealHash();
+  });
+  return {init,set};
+})();

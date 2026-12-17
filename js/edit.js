@@ -54,8 +54,7 @@
   $("tier").innerHTML = options + "<option>Custom</option>";
   $("shortTier").innerHTML = options + "<option>Match main edit</option>";
   let extras = new Set(),
-    bundle = null,
-    seen = false;
+    bundle = null;
   const tier = () => $("tier").selectedIndex;
   const base = () => tier() % 5;
   const long = () =>
@@ -73,17 +72,27 @@
         ? "Up to 15 finished minutes and 60 minutes of footage (3 hours for Epic)."
         : "One vertical clip up to 60 seconds from 10 minutes of footage. Order five or more for 15% off.") +
       " Each package includes the previous one. Savings compare the package with selecting its services individually.";
-    $("plans").innerHTML = tiers
+    const plans = $("plans");
+    const expanded = [
+      ...plans.querySelectorAll("[data-disclose]:not([hidden])"),
+    ].map((p) => p.id);
+    const summaries = [
+      "Clean cuts and sound.",
+      "Music, titles and audio cleanup.",
+      "Captions, B-roll and pacing.",
+      "Grading and motion graphics.",
+      "Animation and storytelling.",
+    ];
+    plans.innerHTML = tiers
       .map((name, t) => {
-        const items = t
-          ? services.flatMap((s, i) => (s[4] === t ? [label(i, f)] : []))
-          : [
-              "Cut to the story",
-              "Remove mistakes and dead air",
-              "Level audio",
-              "Basic color",
-              "Title card and export",
-            ];
+        const items = [
+          "Cut to the story",
+          "Remove mistakes and dead air",
+          "Level audio",
+          "Basic color",
+          "Title card and export",
+          ...services.flatMap((s, i) => (included(i, t) ? [label(i, f)] : [])),
+        ];
         return (
           '<article class="pkg ' +
           (t === 2 ? "pick" : "") +
@@ -94,9 +103,15 @@
           "</strong>" +
           rounds(t + 1) +
           (t ? '<span class="saving">Save ' + savings[f][t] + "%</span>" : "") +
-          "<ul>" +
+          '<p class="short-summary">' +
+          summaries[t] +
+          '</p><div data-disclose="See what&#39;s included" id="includes-' +
+          name.toLowerCase() +
+          '"><ul>' +
           items.map((v) => "<li>" + v + "</li>").join("") +
-          '</ul><button class="btn" aria-pressed="' +
+          '</ul></div><button type="button" data-reveal data-opens="builder" aria-controls="builder" aria-expanded="' +
+          !$("builder").hidden +
+          '" class="btn" aria-pressed="' +
           (tier() === t) +
           '" data-tier="' +
           t +
@@ -106,14 +121,18 @@
         );
       })
       .join("");
+    disclosures.init(plans);
+    expanded.forEach((id) => disclosures.set($(id), true, false));
   }
   function controls() {
     const f = long();
     cards();
     $("volume").hidden = !!f;
-    $("bundle").hidden = !f;
+    $("shortsOffer").hidden = $("builderOffer").hidden = !f;
     $("rushText").textContent =
       "Rush delivery in " + (f ? 48 : 24) + " hours (+35%)";
+    $("extra-prices").textContent =
+      "Rush +35% · Extra rounds " + cash(f ? 45 : 15) + " each";
     $("roundPrice").textContent =
       "Extra rounds (" + cash(f ? 45 : 15) + " each)";
     $("extras").innerHTML = services
@@ -262,10 +281,12 @@
           q.limit +
           " raw minutes. Each additional five minutes or part adds 20%. Each extra hour of footage started adds $25."
         : "Per clip, 61–90 seconds adds 25%. More than 90 seconds switches to long-form pricing. Extra footage beyond 10 minutes per clip needs a quote.");
-    $("receipt").innerHTML = q.rows.map((r) => line(...r)).join("");
-    $("bundle").textContent = bundle
-      ? "Change or remove shorts"
-      : "+ Bundle shorts at 25% off";
+    $("receipt").innerHTML =
+      q.rows.map((r) => line(...r)).join("") +
+      line("Revision points", q.points);
+    $("bundle").textContent = $("editBundle").textContent = bundle
+      ? "Edit shorts"
+      : "Add shorts";
     const summary =
       rounds(pointsToRounds(q.points)) +
       " included" +
@@ -360,16 +381,12 @@
     preview();
     $("popup").showModal();
   }
-  function offer() {
-    try {
-      seen = seen || sessionStorage.getItem("shorts-offer") === "seen";
-    } catch {}
-    if (seen) return;
-    seen = true;
-    try {
-      sessionStorage.setItem("shorts-offer", "seen");
-    } catch {}
-    openBundle();
+  function revealBuilder(t) {
+    if (tier() !== t) choose(t);
+    const panel = $("builder");
+    disclosures.set(panel, true);
+    $("tier").focus({ preventScroll: true });
+    panel.scrollIntoView({ block: "start" });
   }
   function format(f) {
     $("format").selectedIndex = f;
@@ -379,7 +396,6 @@
       b.setAttribute("aria-pressed", String(i === f)),
     );
     controls();
-    if (f) offer();
   }
   for (const id of ["length", "qty", "extra", "counts"]) $(id).required = true;
   $("formats").onclick = (e) => {
@@ -391,13 +407,13 @@
   $("format").onchange = () => format($("format").selectedIndex);
   $("plans").onclick = (e) => {
     if (e.target.dataset.tier) {
-      choose(+e.target.dataset.tier);
-      $("builder").scrollIntoView();
-      $("tier").focus({ preventScroll: true });
+      revealBuilder(+e.target.dataset.tier);
     }
   };
   $("tier").onchange = () => choose(tier());
-  $("custom").onclick = () => choose(5);
+  document
+    .querySelectorAll(".btn[data-reveal]:not([data-tier])")
+    .forEach((b) => (b.onclick = () => revealBuilder(5)));
   $("extras").onchange = (e) => {
     const i = +e.target.value;
     if (e.target.checked) extras.add(i);
@@ -405,17 +421,25 @@
     render();
   };
   $("length").oninput = controls;
-  $("length").onchange = () => {
-    if (long()) offer();
-  };
+
   for (const id of ["qty", "raw", "extra", "notes", "rush", "founding"])
     $(id).oninput = render;
-  $("bundle").onclick = openBundle;
+  const triggers = [$("bundle"), $("editBundle")];
+  triggers.forEach(
+    (b) =>
+      (b.onclick = () => {
+        openBundle();
+        triggers.forEach((x) => x.setAttribute("aria-expanded", "true"));
+      }),
+  );
+  $("popup").onclose = () =>
+    triggers.forEach((x) => x.setAttribute("aria-expanded", "false"));
   $("shortTier").onchange = preview;
   $("counts").oninput = preview;
   $("apply").onclick = () => {
     bundle = preview();
     $("popup").close();
+    if ($("builder").hidden) revealBuilder(tier());
     render();
   };
   $("skip").onclick = () => {

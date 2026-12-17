@@ -36,25 +36,38 @@
   <a class="btn solid" href="#packages">Choose an edit</a>
   <p class="soon">More services will join this menu as each one launches.</p>
 </aside>
+<noscript><nav class="wrap" aria-label="Services"><a href="real-estate.html">Real estate</a> · <a href="video-editing.html">Video editing</a></nav></noscript>
 
 <main>
 <header class="hero band"><div class="wrap">
 <div><h1>Video editing for shorts and long-form stories</h1>
 <p>Send me a recording. I’ll tighten the pacing, clean up the sound and shape the story for your audience.</p>
-<div class="ctas"><a class="btn solid" href="#packages">Compare packages</a><a class="btn ghost" href="#builder" id="custom">Build my own</a></div></div>
+<div class="ctas"><a class="btn solid" href="#packages">Compare packages</a><button id="custom" type="button" class="btn ghost" data-opens="builder" data-reveal hidden>Build my own</button><noscript><a class="btn ghost" href="#builder">Build my own</a></noscript></div></div>
 <img src="assets/edit.svg" width="600" height="400" alt="Desert footage on an editing timeline">
 </div></header>
 <section class="band" id="packages"><div class="wrap">
-<div class="pair"><h2>Choose your edit</h2><div id="formats"><button class="btn" aria-pressed="true">Short-form</button><button class="btn" aria-pressed="false">Long-form</button></div></div>
+<div class="pair"><h2>Choose your edit</h2><div id="formats" class="requires-js"><button class="btn" aria-pressed="true">Short-form</button><button class="btn" aria-pressed="false">Long-form</button></div></div>
 <p id="scope"></p>
 <p><b>First five editing clients save 20%.</b> <span id="standard"></span> <a href="#editing-orders">See order terms</a></p>
 <noscript>Enable JavaScript for live pricing or <a href="contact.html">contact me</a> for a quote.</noscript>
+<noscript>
+<p>Simple includes cutting to the story, removing mistakes and dead air, leveling audio, basic color, a title card and export. Each tier adds the services below.</p>
+<table><thead><tr><th>Package</th><th>Short</th><th>Long</th><th>Rounds</th></tr></thead>
+<tbody><tr><td>Simple</td><td>$35</td><td>$149</td><td>1</td></tr>
+<tr><td>Polished</td><td>$55</td><td>$229</td><td>2</td></tr>
+<tr><td>Engaging</td><td>$95</td><td>$449</td><td>3</td></tr>
+<tr><td>Pro</td><td>$149</td><td>$669</td><td>4</td></tr>
+<tr><td>Epic</td><td>$249</td><td>$999</td><td>5</td></tr></tbody></table>
+<p>One vertical short includes 60 seconds from 10 minutes of footage. 61–90 seconds adds 25%. Over 90 seconds uses long-form rates. Save 15% on five or more shorts, or 25% on shorts from a long-form edit in the same order.</p>
+<p>Long form includes 15 finished minutes and 60 minutes of footage (3 hours for Epic). Each additional five minutes or part adds 20%. Each extra raw hour started adds $25.</p>
+</noscript>
 <div id="plans"></div>
+<div class="build-actions"><button type="button" class="btn solid" data-opens="builder" data-reveal hidden>Build my own</button><span id="shortsOffer" hidden>Save 25% on shorts <button type="button" id="bundle" aria-haspopup="dialog" aria-controls="popup" aria-expanded="false">Add shorts</button></span></div>
 </div></section>
-<section class="band dash" id="builder"><div class="wrap layout">
+<section class="band dash" id="builder" data-disclose tabindex="-1"><div class="wrap layout">
 <div><h2>Customize your edit</h2>
 <p>Custom starts with Simple. Pick a package to include its services, then add anything missing.</p>
-<div class="options">
+<div class="options requires-js">
 <label>Format<select id="format"><option>Short-form</option><option>Long-form</option></select></label>
 <label>Starting point<select id="tier"></select></label>
 <label><span id="unit">Finished seconds</span><input id="length" type="number" min="1" step="any" value="60"></label>
@@ -62,41 +75,62 @@
 <label>Raw footage in minutes<input type="number" id="raw" min="1" step="1" placeholder="Optional"></label>
 </div>
 <p id="allowance"></p>
-<h3>Editing services</h3><div id="extras"></div>
+<h3>Editing services</h3><div id="extras"></div><noscript><table><thead><tr><th>Service</th><th>Short</th><th>Long</th><th>Pts</th></tr></thead><tbody><tr><th colspan="4">Polished</th></tr>
+<tr><td>Licensed music and mix</td><td>$10</td><td>$40</td><td>1</td></tr>
+<tr><td>Transitions, titles and lower thirds</td><td>$10</td><td>$40</td><td>1</td></tr>
+<tr><td>Audio cleanup</td><td>$10</td><td>$35</td><td>1</td></tr>
+<tr><th colspan="4">Engaging</th></tr>
+<tr><td>Captions</td><td>$15</td><td>$50</td><td>1</td></tr>
+<tr><td>Sound effects</td><td>$10</td><td>$45</td><td>1</td></tr>
+<tr><td>Retention pacing (hook, punch-ins and pattern breaks)</td><td>$15</td><td>$100</td><td>2</td></tr>
+<tr><td>B-roll or stock inserts</td><td>$10</td><td>$75</td><td>1</td></tr>
+<tr><th colspan="4">Pro</th></tr>
+<tr><td>Color grade</td><td>$15</td><td>$60</td><td>1</td></tr>
+<tr><td>Motion graphic cards (up to 3) / Motion graphic cards (up to 5)</td><td>$35</td><td>$150</td><td>2</td></tr>
+<tr><td>Cover frame / Thumbnail</td><td>$10</td><td>$45</td><td>1</td></tr>
+<tr><th colspan="4">Epic</th></tr>
+<tr><td>Advanced animation or VFX (up to three 20-second sequences)</td><td>$60</td><td>$250</td><td>2</td></tr>
+<tr><td>Story build from raw footage, including multicam</td><td>$30</td><td>$125</td><td>2</td></tr>
+<tr><td>Branded end card / Branded intro and outro</td><td>$25</td><td>$100</td><td>1</td></tr>
+</tbody></table></noscript>
 <p>Larger animation jobs need a separate quote.</p>
-<details><summary>How revision points work</summary>
-<p>Included services and add-ons earn points. You get one round for 0–2 points, two for 3–5, three for 6–9, four for 10–14 and five for 15 or more. Order extras earn no points.</p></details>
-<h3>Order extras</h3>
+<div id="revisions" data-disclose="How revisions work">
+<p>Included services and add-ons earn points. You get one round for 0–2 points, two for 3–5, three for 6–9, four for 10–14 and five for 15 or more. Order extras earn no points.</p></div>
+<p id="extra-prices"></p><div id="order-extras" data-disclose="Add extras">
+<noscript>Rush delivery adds 35% for 24 hours on shorts or 48 hours on long form. Extra rounds cost $15 per short or $45 for long form.</noscript>
+<div class="requires-js">
 <label class="choice"><input type="checkbox" id="rush"><span id="rushText"></span></label>
-<label><span id="roundPrice"></span><input id="extra" type="number" min="0" value="0"></label>
+<label><span id="roundPrice"></span><input id="extra" type="number" min="0" value="0"></label></div></div>
 </div>
-<div class="estimate"><h3>Your estimate</h3>
-<label class="choice"><input type="checkbox" id="founding"><span>Preview 20% founding rate<small>I’ll confirm availability before booking.</small></span></label>
-<div id="receipt"></div>
-<button id="bundle" class="btn" hidden>Bundle shorts</button>
+<div class="estimate"><button class="disclose" type="button" data-opens="builder" hidden>Close builder</button>
+<h3>Your estimate</h3>
 <div id="live" aria-live="polite"></div>
+<div id="receipt" data-disclose="See breakdown"></div>
+<label class="choice requires-js"><input type="checkbox" id="founding"><span>Preview 20% founding rate<small>I’ll confirm availability before booking.</small></span></label>
+<span id="builderOffer" hidden>Save 25% on shorts <button type="button" id="editBundle" aria-haspopup="dialog" aria-controls="popup" aria-expanded="false">Add shorts</button></span>
 <button id="suggest" hidden></button>
 <p>One round is one list of changes to the current cut, sent together within 14 days of delivery. New footage, a new concept or a new length is a new order.</p>
-<label>Project notes<textarea id="notes" rows="2" maxlength="360" placeholder="Audience, style, deadline or timestamps"></textarea></label>
-<a class="btn solid" id="email">Request this edit</a>
+<label class="requires-js">Project notes<textarea id="notes" rows="2" maxlength="360" placeholder="Audience, style, deadline or timestamps"></textarea></label>
+<a class="btn solid" id="email" href="mailto:brandon.patt.19@gmail.com?subject=Video%20editing%20request">Request this edit</a>
 <small>Opens an email draft. I’ll review the footage and confirm your price before work begins.</small>
 </div></div></section>
-<section class="band launch" id="listing-launch"><div class="wrap pkg pick">
+<section class="band launch" id="listing-launch" data-expand-section><div class="wrap pkg pick">
 <div><h2>Listing Launch Bundle</h2>
 <p>We’ll shoot it too. Start with a Phoenix aerial shoot and leave with a listing video and three reels.</p>
-<ul>
+<div id="launch-contents" data-disclose="What's included"><ul>
 <li>Aerial photos and video of one property ($275 value).</li>
 <li>A 60–90 second horizontal Pro listing video and a vertical cut. Includes licensed music, color grading, the property address, 3–5 feature callouts and an agent-branded end card.</li>
 <li>Three vertical Engaging reels, 15–30 seconds each.</li>
-<li>Three revision rounds shared across the bundle. Extra rounds are $45 each.</li>
-</ul></div>
+<li>Three revision rounds shared across the bundle.</li>
+</ul></div></div>
 <div><h3>$499 <s>$589</s></h3><p>Save $90 compared with buying separately.</p>
 <p><b>$449 for the first five clients</b><br>Save $140 at the founding rate.</p>
+<p>Extra rounds are $45 each.</p>
 <a class="btn solid" href="real-estate.html?package=launch#book" data-svc="Listing Launch Bundle">Book the bundle</a>
 <a href="real-estate.html#listing-launch">Explore real estate shoots</a></div></div></section>
-<section class="band dash" id="editing-orders"><div class="wrap">
+<section class="band dash" id="editing-orders" data-expand-section><div class="wrap">
 <h2>Editing orders</h2>
-<p><b>Founding offer.</b> The first five editing clients save 20% on their first order. Each edit gets the best eligible discount. Shorts from the same long-form edit keep their 25% discount. The Listing Launch Bundle has its own founding price.</p>
+<p><b>Founding offer.</b> The first five editing clients save 20% on their first order.</p><div id="founding-details" data-disclose="See offer details"><p>Each edit gets the best eligible discount. Shorts from the same long-form edit keep their 25% discount. The Listing Launch Bundle has its own founding price.</p></div>
 <p><b>Turnaround.</b> Allow five business days for long-form edits and three for shorts. Rush delivery is available for an extra 35%.</p>
 <p><b>Payment.</b> For orders of $300 or more after discounts, pay 50% at booking. For smaller orders, pay $50 or the full price if it’s less. The balance is due on delivery.</p>
 <p><b>Revisions.</b> Send each round of changes as one list within 14 days of delivery.</p>

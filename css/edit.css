@@ -246,3 +246,23 @@ body:has(dialog[open]) {
 #builder input:disabled {
   opacity: 0.72;
 }
+
+.build-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px;margin-top:22px}
+#shortsOffer,#builderOffer{display:flex;align-items:center;gap:10px;font-size:14px;flex-wrap:wrap}
+#bundle,#editBundle{font-weight:600;color:var(--ph);border:0;text-decoration:underline;text-underline-offset:4px;padding:10px 0}
+#plans .short-summary{margin:10px 0 0;color:var(--soft)}
+#plans .disclose{margin:2px 0 12px}
+#plans ul{margin-top:0}
+#builder .disclose{display:flex}
+.estimate>.disclose:first-child{float:right;font-size:13px}
+.estimate h3+div{clear:both}
+#builder .choice{clear:both}
+:is(#builder,#packages) table{width:100%;text-align:left;border-collapse:collapse;font-size:14px;margin-bottom:18px}
+:is(#builder,#packages) td,:is(#builder,#packages) th{border-bottom:1px solid var(--line);padding:6px 3px}
+#order-extras label{margin-bottom:12px}
+#builder:focus{outline:none}
+#receipt{margin-bottom:10px}
+
+#builder #extra-prices{margin:12px 0 0}
+#plans .short-summary{font-size:14px}
+@media(min-width:1050px){#plans .short-summary{min-height:3em}#plans article:first-child .short-summary{margin-top:39px}}

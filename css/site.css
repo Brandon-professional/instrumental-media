@@ -233,3 +233,33 @@ footer.site .flogo svg{width:38px;height:38px}
 .launch p{margin:12px 0}
 .launch .btn+a{display:block;margin-top:14px}
 @media(max-width:760px){.launch .wrap{grid-template-columns:1fr}}
+
+/* Supplemental content is expanded until site.js attaches its controls. */
+[hidden]{display:none!important}
+.disclose{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;align-self:flex-start;min-height:42px;text-align:left;background:none;border:0;color:var(--ink);cursor:pointer;padding:6px 0;font:600 15px/1.4 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--pool)}
+.disclose::after{content:"";display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 4px;flex:none;transition:transform .18s}
+.disclose[aria-expanded=true]::after{transform:rotate(225deg);margin:4px 4px 0}
+.disclose:hover{color:var(--ph)}
+:is(h2,h3)>.disclose{font:inherit;letter-spacing:inherit;width:100%;text-decoration:none}
+:is(.faq,.legal) [data-disclose]{display:flow-root}
+.legal .ph{white-space:normal}
+.pkg .disclose{font-size:14px;margin-bottom:10px}
+.launch .wrap{align-items:start}
+.launch .disclose{font-size:16px}
+.offer .disclose{font-size:18px;margin:0}
+.faq>div{border-top:1px solid var(--line)}
+.faq h3{margin-top:6px}
+.tile .disclose{font-size:14px}
+.tile [data-disclose]{padding:0}
+@media(prefers-reduced-motion:reduce){.disclose::after{transition:none}}
+@media print{[data-disclose][hidden]{display:block!important}.disclose::after{display:none}}
+@media(scripting:none){
+  #menuBtn,#prev,#next,.requires-js{display:none!important}
+  .reel{flex-wrap:wrap}
+}
+.focus .disclose{display:flex;margin-bottom:6px}
+
+.creds .ph{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:480px){.creds dl{grid-template-columns:minmax(0,1fr);gap:6px}.creds dd{margin-bottom:8px}}
+[data-disclose]{overflow-anchor:none}
+@media(scripting:none){.top .wrap{grid-template-columns:1fr auto}.requires-js{display:none!important}}
