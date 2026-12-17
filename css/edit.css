@@ -44,7 +44,7 @@ header.hero h1 {
   font-size: 14px;
 }
 #plans .pick:after {
-  content: "Recommended";
+  content: "Most popular";
 }
 #plans strong,
 #live strong,
@@ -93,6 +93,7 @@ small {
 }
 #builder select,
 dialog select,
+dialog input,
 #builder input,
 #builder textarea {
   background: var(--bg);
@@ -215,4 +216,33 @@ body:has(dialog[open]) {
     font-size: 14px;
     gap: 8px;
   }
+}
+
+#plans .saving {
+  color: var(--ph);
+  font-weight: 600;
+  margin-top: 8px;
+}
+#builder details {
+  margin: 14px 0;
+}
+#builder summary {
+  cursor: pointer;
+}
+#builder summary + p,
+.launch + section p {
+  margin-top: 14px;
+}
+#plans article {
+  overflow-wrap: anywhere;
+}
+#live {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+#counts {
+  width: 100%;
+}
+#builder input:disabled {
+  opacity: 0.72;
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Video editing | Instrumental Media</title>
-<meta name="description" content="Compare five editing packages, build a custom edit and save up to 35% on shorts from the same footage.">
+<meta name="description" content="Compare five editing packages, build a custom edit and save 25% on shorts from the same footage.">
 <link rel="stylesheet" href="css/edit.css">
 <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32">
@@ -52,32 +52,56 @@
 </div></section>
 <section class="band dash" id="builder"><div class="wrap layout">
 <div><h2>Customize your edit</h2>
-<p>Start with a package or select Custom for basic cuts, pause removal and audio leveling. Add only what you need.</p>
+<p>Custom starts with Simple. Pick a package to include its services, then add anything missing.</p>
 <div class="options">
 <label>Format<select id="format"><option>Short-form</option><option>Long-form</option></select></label>
 <label>Starting point<select id="tier"></select></label>
-<label>Finished length<select id="length"></select></label>
+<label><span id="unit">Finished seconds</span><input id="length" type="number" min="1" step="any" value="60"></label>
+<label id="volume">Number of shorts<input id="qty" type="number" min="1" value="1"></label>
 <label>Raw footage in minutes<input type="number" id="raw" min="1" step="1" placeholder="Optional"></label>
 </div>
 <p id="allowance"></p>
 <h3>Editing services</h3><div id="extras"></div>
-<p>Advanced transitions, animated captions and grading replace their basic versions. I’ll confirm licensing, animation and effects costs after reviewing your brief.</p>
+<p>Larger animation jobs need a separate quote.</p>
+<details><summary>How revision points work</summary>
+<p>Included services and add-ons earn points. You get one round for 0–2 points, two for 3–5, three for 6–9, four for 10–14 and five for 15 or more. Order extras earn no points.</p></details>
+<h3>Order extras</h3>
+<label class="choice"><input type="checkbox" id="rush"><span id="rushText"></span></label>
+<label><span id="roundPrice"></span><input id="extra" type="number" min="0" value="0"></label>
 </div>
 <div class="estimate"><h3>Your estimate</h3>
 <div id="receipt"></div>
 <button id="bundle" class="btn" hidden>Bundle shorts</button>
 <div id="live" aria-live="polite"></div>
 <button id="suggest" hidden></button>
-<p>Each round covers one set of notes across the order. New footage or a change in direction may cost extra.</p>
+<p>One round is one list of changes to the current cut, sent together. New footage, a new concept or a new length is a new order.</p>
 <label>Project notes<textarea id="notes" rows="2" maxlength="360" placeholder="Audience, style, deadline or timestamps"></textarea></label>
 <a class="btn solid" id="email">Request this edit</a>
 <small>Opens an email draft. I’ll review the footage and confirm your price before work begins.</small>
 </div></div></section>
+<section class="band launch" id="listing-launch"><div class="wrap pkg pick">
+<div><h2>Listing Launch Bundle</h2>
+<p>We’ll shoot it too. Start with a Phoenix aerial shoot and leave with a listing video and three reels.</p>
+<ul>
+<li>Aerial photos and video of one property ($275 value).</li>
+<li>A 60–90 second horizontal Pro listing video and a vertical cut. Includes licensed music, color grading, the property address, 3–5 feature callouts and an agent-branded end card.</li>
+<li>Three vertical Engaging reels, 15–30 seconds each.</li>
+<li>Three revision rounds shared across the bundle. Extra rounds are $45 each.</li>
+</ul></div>
+<div><h3>$499 <s>$589</s></h3><p>Save $90 compared with buying separately.</p>
+<p><b>$449 for the first five clients</b><br>Save $140 at the founding rate.</p>
+<a class="btn solid" href="real-estate.html?package=launch#book" data-svc="Listing Launch Bundle">Book the bundle</a>
+<a href="real-estate.html#listing-launch">Explore real estate shoots</a></div></div></section>
+<section class="band dash"><div class="wrap">
+<h2>Editing orders</h2>
+<p>A $50 deposit is due at booking. The balance is due on delivery.</p>
+<p><span class="ph">Pending decisions</span> The founding discount for editing, standard turnaround, deposit policy for orders of $300 or more and revision request window are still under review.</p>
+</div></section>
 <dialog id="popup" aria-labelledby="question">
 <h2 id="question">Want to bundle in some shorts?</h2>
-<p>Save up to 35% on vertical edits from the same footage. Each short runs up to 60 seconds in 9:16.</p>
+<p>Save 25% on vertical shorts cut from this edit in the same order. Each runs up to 60 seconds. The volume discount doesn’t stack.</p>
 <label>Shorts package<select id="shortTier"></select></label>
-<div id="counts"></div>
+<label>Number of shorts<input type="number" id="counts" min="1" value="1"></label>
 <label>Highlight selection<select id="moments"><option>Pick the best moments for me</option><option>I’ll provide timestamps</option></select></label>
 <div id="preview" aria-live="polite"></div>
 <button class="btn solid" id="apply">Add shorts to my package</button>

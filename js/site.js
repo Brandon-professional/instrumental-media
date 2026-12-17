@@ -29,3 +29,5 @@
   // Forms are previews until the live site is connected
   for(const f of document.querySelectorAll('form[data-msg]'))f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.note').textContent=f.dataset.msg});
 }
+
+if(new URLSearchParams(location.search).get("package")==="launch" && document.getElementById("svc")) document.getElementById("svc").value="Listing Launch Bundle";

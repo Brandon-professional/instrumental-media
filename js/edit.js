@@ -1,147 +1,103 @@
 (() => {
   const $ = (id) => document.getElementById(id);
-  const names = ["Simple", "Polished", "Dynamic", "Cinematic", "Epic"];
-  const prices = [
-    [35, 65, 110, 175, 300],
-    [100, 200, 350, 600, 1000],
+  const tiers = ["Simple", "Polished", "Engaging", "Pro", "Epic"];
+  const rates = [
+    [35, 55, 95, 149, 249],
+    [149, 229, 449, 669, 999],
   ];
-  // Service name, short rate, long rate, first package including it.
+  const savings = [
+    [0, 15, 17, 15, 14],
+    [0, 13, 16, 15, 21],
+  ];
+  // Label, short price, long price, revision points, first tier including service.
   const services = [
-    ["Background music", 10, 25, 1],
-    ["Color correction", 10, 30, 1],
-    ["Basic transitions", 10, 25, 1],
-    ["Titles and text", 15, 35, 1],
-    ["Animated captions", 25, 75, 2],
-    ["Sound effects", 15, 50, 2],
-    ["B-roll integration", 20, 75, 2],
-    ["Zooms and emphasis", 10, 30, 2],
-    ["Advanced transitions", 25, 75, 3],
-    ["Cinematic color grading", 30, 100, 3],
-    ["Motion graphics", 40, 150, 3],
-    ["Advanced sound design", 30, 100, 3],
-    ["Custom animation", 75, 250, 4],
-    ["Visual effects", 100, 300, 4],
-    ["Motion tracking", 45, 150, 4],
-    ["Story restructuring", 50, 175, 4],
-    ["Standard captions", 10, 30, 2],
-    ["Audio cleanup", 15, 40, 9],
-    ["Thumbnail design", 25, 35, 9],
-    ["Extra aspect ratio", 15, 40, 9],
-  ];
-  const upgrades = [
-    [1, 9],
-    [2, 8],
-    [16, 4],
-    [5, 11],
-  ];
-  const lengths = [
+    ["Licensed music and mix", 10, 40, 1, 1],
+    ["Transitions, titles and lower thirds", 10, 40, 1, 1],
+    ["Audio cleanup", 10, 35, 1, 1],
+    ["Captions", 15, 50, 1, 2],
+    ["Sound effects", 10, 45, 1, 2],
+    ["Retention pacing (hook, punch-ins and pattern breaks)", 15, 100, 2, 2],
+    ["B-roll or stock inserts", 10, 75, 1, 2],
+    ["Color grade", 15, 60, 1, 3],
     [
-      [1, 35, 10],
-      [3, 60, 20],
+      ["Motion graphic cards (up to 3)", "Motion graphic cards (up to 5)"],
+      35,
+      150,
+      2,
+      3,
     ],
+    [["Cover frame", "Thumbnail"], 10, 45, 1, 3],
     [
-      [10, 100, 45],
-      [20, 175, 75],
-      [30, 250, 105],
-      [60, 400, 180],
+      "Advanced animation or VFX (up to three 20-second sequences)",
+      60,
+      250,
+      2,
+      4,
     ],
+    ["Story build from raw footage, including multicam", 30, 125, 2, 4],
+    [["Branded end card", "Branded intro and outro"], 25, 100, 1, 4],
   ];
-  const discounts = [0, 15, 25, 35];
-  const money = (x) =>
+  const cash = (x) =>
     x.toLocaleString("en-US", {
       style: "currency",
       currency: "USD",
       minimumFractionDigits: Number.isInteger(x) ? 0 : 2,
     });
-  const row = (a, b) =>
+  const line = (a, b) =>
     '<div class="line"><span>' + a + "</span><b>" + b + "</b></div>";
+  const cents = (x) => Math.round((x + 1e-8) * 100) / 100;
   const rounds = (n) => n + " revision round" + (n === 1 ? "" : "s");
-  let format = 0,
-    tier = 0,
-    extras = new Set(),
-    count = 0,
-    shortTier = null,
-    moments = 0,
-    seen = false;
-  const popup = $("popup");
-  const options = names.map((n) => "<option>" + n + "</option>").join("");
+  const pointsToRounds = (n) => 1 + [3, 6, 10, 15].filter((x) => n >= x).length;
+  const numeric = (id, min) => Math.max(min, $(id).valueAsNumber || min);
+  const integer = (id, min) => Math.floor(numeric(id, min));
+  const options = tiers.map((x) => "<option>" + x + "</option>").join("");
   $("tier").innerHTML = options + "<option>Custom</option>";
-  $("shortTier").innerHTML = options + "<option>Match main package</option>";
-  const level = () => (tier === 5 ? 0 : tier);
-  function duration() {
-    return lengths[format][$("length").selectedIndex];
-  }
-  function scale() {
-    return duration()[1] / prices[format][0];
-  }
-  function rate(i) {
-    return Math.round(prices[format][i] * scale());
-  }
-  function fee(i) {
-    return Math.round(services[i][1 + format] * (i === 18 ? 1 : scale()));
-  }
-  function upgrade(i) {
-    return upgrades.find(([low]) => low === i)?.[1];
-  }
-  function included(i, t = level()) {
-    return services[i][3] <= t;
-  }
-  function cost(i) {
-    const pair = upgrades.find(([, high]) => high === i);
-    return fee(i) - (pair && included(pair[0]) ? fee(pair[0]) : 0);
-  }
-  function quote(n = count, st = shortTier ?? level()) {
-    const base = rate(level());
-    const edit = base + [...extras].reduce((sum, i) => sum + cost(i), 0);
-    const retail = n * prices[0][st];
-    const save = (retail * discounts[n]) / 100;
-    const next = names.map((_, i) => rate(i)).find((x) => x > edit);
-    const revisions =
-      names.filter((_, i) => rate(i) <= edit).length + Math.max(0, n - 1);
-    return {
-      base,
-      edit,
-      retail,
-      save,
-      total: edit + retail - save,
-      next,
-      revisions,
-    };
-  }
+  $("shortTier").innerHTML = options + "<option>Match main edit</option>";
+  let extras = new Set(),
+    bundle = null,
+    seen = false;
+  const tier = () => $("tier").selectedIndex;
+  const base = () => tier() % 5;
+  const long = () =>
+    Number($("format").selectedIndex === 1 || numeric("length", 1) > 90);
+  const label = (i, f) =>
+    Array.isArray(services[i][0]) ? services[i][0][f] : services[i][0];
+  const included = (i, t) => services[i][4] <= t;
+  const active = (i, t) => included(i, t) || extras.has(i);
   function cards() {
+    const f = long();
     $("scope").textContent =
-      "One " +
-      (format ? "long-form video" : "short-form video") +
-      " up to " +
-      (duration()[0] === 1 ? "60 seconds" : duration()[0] + " minutes") +
-      ". Each package includes everything in the previous one.";
-    $("plans").innerHTML = names
-      .map((name, i) => {
-        const features = i
-          ? services
-              .slice(0, 16)
-              .filter((s) => s[3] === i)
-              .map((s) => s[0])
+      (f
+        ? "Up to 15 finished minutes and 60 minutes of footage (3 hours for Epic)."
+        : "One vertical clip up to 60 seconds from 10 minutes of footage. Order five or more for 15% off.") +
+      " Each package includes the previous one. Savings compare the package with selecting its services individually.";
+    $("plans").innerHTML = tiers
+      .map((name, t) => {
+        const items = t
+          ? services.flatMap((s, i) => (s[4] === t ? [label(i, f)] : []))
           : [
-              "Cuts and trimming",
-              "Pause and mistake removal",
-              "Audio leveling",
+              "Cut to the story",
+              "Remove mistakes and dead air",
+              "Level audio",
+              "Basic color",
+              "Title card and export",
             ];
         return (
           '<article class="pkg ' +
-          (i === 2 ? "pick" : "") +
+          (t === 2 ? "pick" : "") +
           '"><h3>' +
           name +
           "</h3><strong>" +
-          money(rate(i)) +
+          cash(rates[f][t]) +
           "</strong>" +
-          rounds(i + 1) +
+          rounds(t + 1) +
+          (t ? '<span class="saving">Save ' + savings[f][t] + "%</span>" : "") +
           "<ul>" +
-          features.map((x) => "<li>" + x + "</li>").join("") +
+          items.map((v) => "<li>" + v + "</li>").join("") +
           '</ul><button class="btn" aria-pressed="' +
-          (tier === i) +
+          (tier() === t) +
           '" data-tier="' +
-          i +
+          t +
           '">Choose ' +
           name +
           "</button></article>"
@@ -149,130 +105,230 @@
       })
       .join("");
   }
-  function render() {
-    const st = shortTier ?? level();
-    const { base, edit, retail, save, total, next, revisions } = quote();
-    $("tier").selectedIndex = tier;
-    $("allowance").textContent =
-      "Includes up to " +
-      duration()[2] +
-      " minutes of raw footage. " +
-      ($("raw").valueAsNumber > duration()[2]
-        ? "Extra footage requires a separate review fee."
-        : "Ask for a quote for additional footage or edits over 60 minutes.");
+  function controls() {
+    const f = long();
+    cards();
+    $("volume").hidden = !!f;
+    $("bundle").hidden = !f;
+    $("rushText").textContent =
+      "Rush delivery in " + (f ? 48 : 24) + " hours (+35%)";
+    $("roundPrice").textContent =
+      "Extra rounds (" + cash(f ? 45 : 15) + " each)";
     $("extras").innerHTML = services
-      .map(([name], i) => {
-        const high = upgrade(i);
-        const replaced =
-          high !== undefined && (included(high) || extras.has(high));
-        const fixed = included(i) || replaced;
-        return (
+      .map(
+        (s, i) =>
           '<label class="choice"><input type="checkbox" value="' +
           i +
           '" ' +
-          (fixed ? "disabled " : "") +
-          (fixed || extras.has(i) ? "checked" : "") +
+          (included(i, base()) ? "disabled " : "") +
+          (active(i, base()) ? "checked" : "") +
           "><span>" +
-          name +
-          "</span><span>" +
-          (replaced ? "Upgraded" : fixed ? "Included" : "+" + money(cost(i))) +
-          "</span></label>"
-        );
-      })
+          label(i, f) +
+          "<small>" +
+          s[3] +
+          " pt" +
+          (s[3] > 1 ? "s" : "") +
+          "</small></span><span>" +
+          (included(i, base()) ? "Included" : "+" + cash(s[1 + f])) +
+          "</span></label>",
+      )
       .join("");
-    $("bundle").hidden = !format;
-    $("bundle").textContent = count
+    render();
+  }
+  function quote(t = base(), b = bundle) {
+    const f = long(),
+      rows = [],
+      qty = f ? 1 : integer("qty", 1);
+    const duration = numeric("length", 1),
+      minutes = $("format").selectedIndex ? duration : duration / 60;
+    const raw = numeric("raw", 0),
+      limit = f ? (t === 4 ? 180 : 60) : 10;
+    let unit = rates[f][t],
+      points = 0;
+    rows.push([
+      (tier() === 5 && t === 0 ? "Custom" : tiers[t]) +
+        (f ? " · Long form" : " · Short form"),
+      cash(unit),
+    ]);
+    services.forEach((s, i) => {
+      if (!active(i, t)) return;
+      points += s[3];
+      if (!included(i, t)) {
+        unit += s[1 + f];
+        rows.push([label(i, f), cash(s[1 + f])]);
+      }
+    });
+    const lengthPct = f
+      ? 20 * Math.ceil(Math.max(0, minutes - 15) / 5)
+      : duration > 60
+        ? 25
+        : 0;
+    const lengthCharge = cents((unit * lengthPct) / 100);
+    if (lengthPct)
+      rows.push(["Extra length (+" + lengthPct + "%)", cash(lengthCharge)]);
+    const rawCharge = f ? 25 * Math.ceil(Math.max(0, raw - limit) / 60) : 0;
+    if (rawCharge) rows.push(["Extra footage", cash(rawCharge)]);
+    let subtotal = cents((unit + lengthCharge + rawCharge) * qty);
+    if (qty > 1) rows.push([qty + " shorts", cash(subtotal)]);
+    if (qty >= 5) {
+      const off = cents(subtotal * 0.15);
+      subtotal = cents(subtotal - off);
+      rows.push(["Volume discount (15%)", "−" + cash(off)]);
+    }
+    if (f && b) {
+      const st = b.tier === 5 ? t : b.tier;
+      const retail = rates[0][st] * b.qty,
+        off = retail * 0.25;
+      subtotal += retail - off;
+      rows.push(
+        [
+          b.qty + " × " + tiers[st] + " short · " + rounds(st + 1) + " each",
+          cash(retail),
+        ],
+        ["Same footage (25%)", "−" + cash(off)],
+      );
+    }
+    if ($("rush").checked) {
+      const rush = cents(subtotal * 0.35);
+      subtotal += rush;
+      rows.push(["Rush (" + (f ? 48 : 24) + " h)", cash(rush)]);
+    }
+    const extra = integer("extra", 0),
+      fee = extra * (f ? 45 : 15);
+    if (extra) rows.push([rounds(extra) + " added", cash(fee)]);
+    return {
+      total: cents(subtotal + fee),
+      points,
+      limit,
+      rows,
+      extra,
+      qty,
+      manual: !f && raw > limit,
+    };
+  }
+  function suggest(q) {
+    const btn = $("suggest");
+    btn.hidden = true;
+    if (tier() !== 5) return;
+    // Preserve every unmatched add-on and the selected shorts tier when switching.
+    const fixed = bundle?.tier === 5 ? { ...bundle, tier: base() } : bundle;
+    const sorted = tiers
+      .slice(1)
+      .map((name, i) => {
+        const t = i + 1,
+          alt = quote(t, fixed);
+        const covered = services.every(
+          (s, j) => !included(j, t) || extras.has(j),
+        );
+        return { t, name, total: alt.total, covered };
+      })
+      .filter((a) => a.covered || q.total > rates[long()][a.t])
+      .sort((a, b) => a.total - b.total || b.t - a.t);
+    if (!sorted.length) return;
+    const best = sorted[0];
+    btn.hidden = false;
+    btn.textContent =
+      "Switch to " +
+      best.name +
+      (best.total < q.total
+        ? " and save " + cash(cents(q.total - best.total))
+        : " with your extras for " + cash(best.total));
+    btn.onclick = () => {
+      bundle = fixed;
+      choose(best.t, true);
+    };
+  }
+  function render() {
+    const f = long(),
+      q = quote(),
+      over = f && !$("format").selectedIndex;
+    $("allowance").textContent =
+      (over ? "Over 90 seconds uses long-form rates for one edit. " : "") +
+      (f
+        ? "Includes 15 finished minutes and " +
+          q.limit +
+          " raw minutes. Each additional five minutes or part adds 20%. Each extra hour of footage started adds $25."
+        : "Per clip, 61–90 seconds adds 25%. More than 90 seconds switches to long-form pricing. Extra footage beyond 10 minutes per clip needs a quote.");
+    $("receipt").innerHTML = q.rows.map((r) => line(...r)).join("");
+    $("bundle").textContent = bundle
       ? "Change or remove shorts"
-      : "+ Bundle shorts";
-    $("receipt").innerHTML =
-      row(
-        (names[tier] || "Custom") +
-          " · " +
-          (format ? "Long" : "Short") +
-          "-form",
-        money(base),
-      ) +
-      [...extras].map((i) => row(services[i][0], money(cost(i)))).join("") +
-      (count
-        ? row(count + " × " + names[st] + " short", money(retail)) +
-          row("Bundle savings (" + discounts[count] + "%)", "−" + money(save))
-        : "");
+      : "+ Bundle shorts at 25% off";
+    const summary =
+      rounds(pointsToRounds(q.points)) +
+      " included" +
+      (q.qty > 1 ? " per clip" : "") +
+      " · " +
+      q.points +
+      " points" +
+      (q.extra ? " + " + rounds(q.extra) + " purchased" : "");
     $("live").innerHTML =
       "<strong>" +
-      money(total) +
-      "</strong> USD<b>" +
-      rounds(revisions) +
-      " included</b>" +
-      (next
-        ? "<small>Add " +
-          money(next - edit) +
-          " in services for another round.</small>"
-        : "") +
-      (count
-        ? "<small>" + $("moments").options[moments].text + "</small>"
-        : "");
-    const better = names.findIndex(
-      (_, t) =>
-        t > level() &&
-        rate(t) < edit &&
-        [...extras].every((i) => included(i, t)),
-    );
-    $("suggest").hidden = better < 0;
-    if (better >= 0) {
-      $("suggest").textContent =
-        "Switch to " +
-        names[better] +
-        " and save " +
-        money(edit - rate(better));
-      $("suggest").onclick = () => {
-        if (count && shortTier === null) shortTier = level();
-        selectTier(better);
-      };
-    }
+      cash(q.total) +
+      "</strong> USD" +
+      (q.manual ? " + footage quote" : "") +
+      "<b>" +
+      summary +
+      "</b>";
+    suggest(q);
     const brief = [
-      "I’d like a quote for the following edit.",
-      $("receipt").innerText,
-      $("length").value,
-      "Raw footage (minutes) " + ($("raw").value || "TBD"),
-      count ? $("moments").options[moments].text : "",
-      $("live").querySelector("strong").textContent +
-        " estimate, " +
-        rounds(revisions),
+      "Please confirm my editing quote.",
+      ...q.rows.map((r) => r.join(" — ")),
+      "Finished length " +
+        $("length").value +
+        ($("format").selectedIndex ? " min" : " sec") +
+        (q.qty > 1 ? " each" : ""),
+      "Raw minutes " + ($("raw").value || "TBD"),
+      f && bundle ? $("moments").options[bundle.moments].text : "",
+      summary,
+      "Estimate " + cash(q.total) + (q.manual ? " plus footage review" : ""),
       $("notes").value,
     ];
     $("email").href =
       "mailto:brandon.patt.19@gmail.com?subject=Video%20editing%20request&body=" +
       encodeURIComponent(brief.filter(Boolean).join("\n"));
-  }
-  function selectTier(i) {
-    tier = i;
-    extras.clear();
-    cards();
-    render();
-  }
-  function changeFormat(f) {
-    if (f === format && $("length").options.length) return;
-    format = f;
-    $("format").selectedIndex = f;
-    Array.from($("formats").children).forEach((btn, i) =>
-      btn.setAttribute("aria-pressed", String(i === f)),
+    const bad = ["raw", "length", "extra", ...(!f ? ["qty"] : [])].some(
+      (id) => !$(id).checkValidity(),
     );
-    $("length").innerHTML = lengths[f]
-      .map(
-        ([m]) =>
-          "<option>Up to " +
-          (m === 1 ? "60 seconds" : m + " minutes") +
-          "</option>",
-      )
-      .join("");
-    if (!f) {
-      count = 0;
-      shortTier = null;
-      moments = 0;
-    }
-    cards();
-    render();
-    if (f) offer();
+    if (bad) $("email").removeAttribute("href");
+    $("email").textContent = bad ? "Check your numbers" : "Request this edit";
+  }
+  function choose(t, keep = false) {
+    $("tier").selectedIndex = t;
+    if (!keep) extras.clear();
+    else for (const i of extras) if (included(i, t)) extras.delete(i);
+    controls();
+  }
+  function preview() {
+    const b = {
+      qty: integer("counts", 1),
+      tier: $("shortTier").selectedIndex,
+      moments: $("moments").selectedIndex,
+    };
+    const retail = rates[0][b.tier === 5 ? base() : b.tier] * b.qty;
+    $("preview").innerHTML =
+      "<strong>" +
+      cash(quote(base(), b).total) +
+      "</strong> order total<b>Shorts " +
+      cash(retail * 0.75) +
+      " · Save " +
+      cash(retail * 0.25) +
+      "</b>";
+    $("apply").disabled = !$("counts").checkValidity();
+    return b;
+  }
+  function openBundle() {
+    $("shortTier").selectedIndex = bundle?.tier ?? 5;
+    $("shortTier").options[5].text = "Match main edit (" + tiers[base()] + ")";
+    $("counts").value = bundle?.qty ?? 1;
+    $("moments").selectedIndex = bundle?.moments ?? 0;
+    $("apply").textContent = bundle
+      ? "Update bundle"
+      : "Add shorts to my package";
+    $("skip").textContent = bundle
+      ? "Remove shorts"
+      : "No thanks, just the long-form video";
+    preview();
+    $("popup").showModal();
   }
   function offer() {
     try {
@@ -285,115 +341,57 @@
     } catch {}
     openBundle();
   }
-  function preview() {
-    const n = Number($("counts").querySelector(":checked").value);
-    const st =
-      $("shortTier").selectedIndex === 5
-        ? level()
-        : $("shortTier").selectedIndex;
-    $("counts").innerHTML = [1, 2, 3]
-      .map((i) => {
-        const q = quote(i, st);
-        return (
-          '<label class="choice"><input type="radio" name="qty" value="' +
-          i +
-          '" ' +
-          (i === n ? "checked" : "") +
-          "><span>" +
-          i +
-          " short" +
-          (i > 1 ? "s" : "") +
-          " · " +
-          discounts[i] +
-          "% off</span><span><s>" +
-          money(q.retail) +
-          "</s> " +
-          money(q.retail - q.save) +
-          "</span></label>"
-        );
-      })
-      .join("");
-    const q = quote(n, st);
-    $("preview").innerHTML =
-      "<strong>" +
-      money(q.total) +
-      "</strong> total<b>Save " +
-      money(q.save) +
-      " · " +
-      rounds(q.revisions) +
-      "</b>";
+  function format(f) {
+    $("format").selectedIndex = f;
+    $("length").value = f ? 15 : 60;
+    $("unit").textContent = f ? "Finished minutes" : "Finished seconds";
+    Array.from($("formats").children).forEach((b, i) =>
+      b.setAttribute("aria-pressed", String(i === f)),
+    );
+    controls();
+    if (f) offer();
   }
-  function openBundle() {
-    $("shortTier").selectedIndex = shortTier ?? 5;
-    $("shortTier").options[5].text =
-      "Match main package (" + names[level()] + ")";
-    $("moments").selectedIndex = moments;
-    $("counts").innerHTML =
-      '<input type="radio" checked value="' + (count || 3) + '">';
-    $("skip").textContent = count
-      ? "Remove shorts"
-      : "No thanks, just the long-form video";
-    $("apply").textContent = count
-      ? "Update bundle"
-      : "Add shorts to my package";
-    preview();
-    popup.showModal();
-  }
-  $("shortTier").onchange = preview;
-  $("counts").onchange = (e) => {
-    const n = e.target.value;
-    preview();
-    $("counts")
-      .querySelector('[value="' + n + '"]')
-      .focus();
-  };
-  $("bundle").onclick = openBundle;
-  $("skip").onclick = () => {
-    count = 0;
-    shortTier = null;
-    moments = 0;
-    popup.close();
-    render();
-  };
-  $("apply").onclick = () => {
-    count = Number($("counts").querySelector(":checked").value);
-    shortTier =
-      $("shortTier").selectedIndex === 5 ? null : $("shortTier").selectedIndex;
-    moments = $("moments").selectedIndex;
-    popup.close();
-    render();
-    $("bundle").focus();
-  };
+  for (const id of ["length", "qty", "extra", "counts"]) $(id).required = true;
   $("formats").onclick = (e) => {
-    if (e.target.tagName === "BUTTON")
-      changeFormat(Array.from($("formats").children).indexOf(e.target));
+    if (e.target.tagName === "BUTTON") {
+      const f = Array.from($("formats").children).indexOf(e.target);
+      if (f !== $("format").selectedIndex || f !== long()) format(f);
+    }
   };
+  $("format").onchange = () => format($("format").selectedIndex);
   $("plans").onclick = (e) => {
     if (e.target.dataset.tier) {
-      selectTier(Number(e.target.dataset.tier));
+      choose(+e.target.dataset.tier);
       $("builder").scrollIntoView();
       $("tier").focus({ preventScroll: true });
     }
   };
-  $("tier").onchange = (e) => selectTier(e.target.selectedIndex);
-  $("custom").onclick = () => selectTier(5);
-  $("length").onchange = () => {
-    cards();
-    render();
-  };
-  $("raw").oninput = render;
-  $("notes").oninput = render;
+  $("tier").onchange = () => choose(tier());
+  $("custom").onclick = () => choose(5);
   $("extras").onchange = (e) => {
-    const i = Number(e.target.value);
-    if (e.target.checked) {
-      for (const [low, high] of upgrades) if (high === i) extras.delete(low);
-      extras.add(i);
-    } else extras.delete(i);
+    const i = +e.target.value;
+    if (e.target.checked) extras.add(i);
+    else extras.delete(i);
     render();
-    $("extras")
-      .querySelector('[value="' + i + '"]')
-      .focus({ preventScroll: true });
   };
-  $("format").onchange = (e) => changeFormat(e.target.selectedIndex);
-  changeFormat(0);
+  $("length").oninput = controls;
+  $("length").onchange = () => {
+    if (long()) offer();
+  };
+  for (const id of ["qty", "raw", "extra", "notes", "rush"])
+    $(id).oninput = render;
+  $("bundle").onclick = openBundle;
+  $("shortTier").onchange = preview;
+  $("counts").oninput = preview;
+  $("apply").onclick = () => {
+    bundle = preview();
+    $("popup").close();
+    render();
+  };
+  $("skip").onclick = () => {
+    bundle = null;
+    $("popup").close();
+    render();
+  };
+  format(0);
 })();

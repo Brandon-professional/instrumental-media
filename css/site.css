@@ -225,3 +225,11 @@ footer.site .flogo svg{width:38px;height:38px}
 @media(max-width:760px){.svcnav,.intro .wrap,.focus .wrap,.contactgrid{grid-template-columns:minmax(0,1fr)}.focus.flip .wrap>.ftxt{order:0}.portrait{max-width:260px}footer.site .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.fields,.grid2{grid-template-columns:minmax(0,1fr)}.brand{font-size:19px;gap:8px}.brand svg{width:26px;height:26px}}
 @media(prefers-reduced-motion:reduce){.drawer,.scrim,.homehero video{transition:none}}
+
+.launch .pkg.pick::after{content:"Recommended"}
+.launch .wrap{display:grid;grid-template-columns:1.7fr 1fr;gap:20px 5vw;padding:clamp(24px,4vw,52px);align-items:center}
+.launch h3{font-size:38px}
+.launch s{font-size:22px;color:var(--soft)}
+.launch p{margin:12px 0}
+.launch .btn+a{display:block;margin-top:14px}
+@media(max-width:760px){.launch .wrap{grid-template-columns:1fr}}
