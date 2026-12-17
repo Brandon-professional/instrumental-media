@@ -7,6 +7,7 @@ Static site for Instrumental Media. Not live yet.
 | File | URL on a host with clean URLs | Purpose |
 | --- | --- | --- |
 | index.html | / | About the company: the owner operator, a focus section per service, collaboration form |
+| video-editing.html | /video-editing | Package comparison, custom pricing, same-footage bundles and email requests |
 | real-estate.html | /real-estate | Convert real estate professionals: pricing, how a shoot works, booking |
 | portfolio.html | /portfolio | Capabilities and past work (planned January shoots for now) |
 | contact.html | /contact | General business inquiries |

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video editing | Instrumental Media</title>
+<meta name="description" content="Compare five editing packages, build a custom edit and save up to 35% on shorts from the same footage.">
+<link rel="stylesheet" href="css/edit.css">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <linearGradient id="pool" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fe6f0"/><stop offset="1" stop-color="#119db3"/></linearGradient>
+      <linearGradient id="roof" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9d2c4"/><stop offset="1" stop-color="#b9ae9b"/></linearGradient>
+      <linearGradient id="roofb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c46a4a"/><stop offset="1" stop-color="#9c4a30"/></linearGradient>
+      <g id="shrub"><circle cx="4" cy="5" r="15" fill="#000" opacity=".16"/><circle r="15" fill="#6f8a4a"/><circle cx="-4" cy="-4" r="8" fill="#8fa95f"/></g>
+      <g id="palm"><circle cx="8" cy="9" r="26" fill="#000" opacity=".16"/><g fill="#5c7d3a"><path d="M0 0L-26-6-24 4Z"/><path d="M0 0L24-10 26 2Z"/><path d="M0 0L-8 26 4 25Z"/><path d="M0 0L-18 20-10 24Z"/><path d="M0 0L14 22 20 16Z"/><path d="M0 0L-6-26 6-25Z"/><path d="M0 0L16-20 22-14Z"/><path d="M0 0L-20-16-14-22Z"/></g><circle r="5" fill="#3f5a28"/></g>
+      <g id="nhouse"><rect x="-90" y="-60" width="180" height="120" fill="#000" opacity=".15" transform="translate(10 10)"/><rect x="-90" y="-60" width="180" height="120" fill="url(#roofb)"/><path d="M-90-60L-30 0H30L90-60M-90 60L-30 0M90 60L30 0" stroke="#7d3822" stroke-width="3" fill="none"/></g>
+    </defs></svg>
+<div class="draft"><span><b>Draft for review.</b> Not public yet.</span><span>Dashed boxes like <span class="ph">this</span> are placeholders to fill before launch.</span></div>
+
+<header class="top"><div class="wrap">
+  <button class="iconbtn" id="menuBtn" type="button" aria-label="Open services menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#b5482a"/><g fill="#fff"><rect x="12.5" y="16" width="7.5" height="32"/><path d="M25.5 48V16h7.2L38.5 26.5 44.3 16h7.2v32h-7.2V30.5L38.5 40l-5.8-9.5V48Z"/></g><circle cx="38.5" cy="18.5" r="3.8" fill="#35c3d4"/></svg>Instrumental Media</a>
+  <a class="iconbtn" href="contact.html" aria-label="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+</div></header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Services" aria-hidden="true">
+  <div class="dh"><span>Services</span><button class="iconbtn" id="closeBtn" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <nav><a href="real-estate.html">Real estate</a><a href="video-editing.html" aria-current="page">Video editing</a></nav>
+  <a class="btn solid" href="#packages">Choose an edit</a>
+  <p class="soon">More services will join this menu as each one launches.</p>
+</aside>
+
+<main>
+<header class="hero band"><div class="wrap">
+<div><h1>Video editing for shorts and long-form stories</h1>
+<p>Send me a recording. I’ll tighten the pacing, clean up the sound and shape the story for your audience.</p>
+<div class="ctas"><a class="btn solid" href="#packages">Compare packages</a><a class="btn ghost" href="#builder" id="custom">Build my own</a></div></div>
+<img src="assets/edit.svg" width="600" height="400" alt="Desert footage on an editing timeline">
+</div></header>
+<section class="band" id="packages"><div class="wrap">
+<div class="pair"><h2>Choose your edit</h2><div id="formats"><button class="btn" aria-pressed="true">Short-form</button><button class="btn" aria-pressed="false">Long-form</button></div></div>
+<p id="scope"></p>
+<noscript>Enable JavaScript for live pricing or <a href="contact.html">contact me</a> for a quote.</noscript>
+<div id="plans"></div>
+</div></section>
+<section class="band dash" id="builder"><div class="wrap layout">
+<div><h2>Customize your edit</h2>
+<p>Start with a package or select Custom for basic cuts, pause removal and audio leveling. Add only what you need.</p>
+<div class="options">
+<label>Format<select id="format"><option>Short-form</option><option>Long-form</option></select></label>
+<label>Starting point<select id="tier"></select></label>
+<label>Finished length<select id="length"></select></label>
+<label>Raw footage in minutes<input type="number" id="raw" min="1" step="1" placeholder="Optional"></label>
+</div>
+<p id="allowance"></p>
+<h3>Editing services</h3><div id="extras"></div>
+<p>Advanced transitions, animated captions and grading replace their basic versions. I’ll confirm licensing, animation and effects costs after reviewing your brief.</p>
+</div>
+<div class="estimate"><h3>Your estimate</h3>
+<div id="receipt"></div>
+<button id="bundle" class="btn" hidden>Bundle shorts</button>
+<div id="live" aria-live="polite"></div>
+<button id="suggest" hidden></button>
+<p>Each round covers one set of notes across the order. New footage or a change in direction may cost extra.</p>
+<label>Project notes<textarea id="notes" rows="2" maxlength="360" placeholder="Audience, style, deadline or timestamps"></textarea></label>
+<a class="btn solid" id="email">Request this edit</a>
+<small>Opens an email draft. I’ll review the footage and confirm your price before work begins.</small>
+</div></div></section>
+<dialog id="popup" aria-labelledby="question">
+<h2 id="question">Want to bundle in some shorts?</h2>
+<p>Save up to 35% on vertical edits from the same footage. Each short runs up to 60 seconds in 9:16.</p>
+<label>Shorts package<select id="shortTier"></select></label>
+<div id="counts"></div>
+<label>Highlight selection<select id="moments"><option>Pick the best moments for me</option><option>I’ll provide timestamps</option></select></label>
+<div id="preview" aria-live="polite"></div>
+<button class="btn solid" id="apply">Add shorts to my package</button>
+<button id="skip">No thanks, just the long-form video</button>
+</dialog>
+</main>
+<footer class="site band" style="padding-block:28px"><div class="wrap">
+  <div>
+    <h3>Instrumental Media</h3>
+    <ul><li>Phoenix, Arizona.</li><li><a href="portfolio.html">Portfolio</a> &middot; <a href="contact.html">Contact</a></li><li><a href="tel:+17028619893">(702) 861-9893</a> <a href="mailto:brandon.patt.19@gmail.com">brandon.patt.19@gmail.com</a></li></ul>
+  </div>
+  <div>
+    <h3>Legal</h3>
+    <ul><li><a href="privacy.html">Privacy notice</a> &middot; <a href="terms.html">Terms of service</a></li><li>&copy; 2026 Instrumental Media. Photos and video may not be reused without permission.</li><li>FAA Part 107 certificate <span class="ph">Add once issued</span></li></ul>
+  </div>
+  <a class="flogo" href="index.html" aria-label="Instrumental Media home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#b5482a"/><g fill="#fff"><rect x="12.5" y="16" width="7.5" height="32"/><path d="M25.5 48V16h7.2L38.5 26.5 44.3 16h7.2v32h-7.2V30.5L38.5 40l-5.8-9.5V48Z"/></g><circle cx="38.5" cy="18.5" r="3.8" fill="#35c3d4"/></svg></a>
+</div></footer>
+
+<script src="js/site.js"></script>
+<script src="js/edit.js"></script>
+</body>
+</html>
