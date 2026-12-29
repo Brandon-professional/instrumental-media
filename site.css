@@ -75,3 +75,4 @@ button.button{font-family:inherit;font-weight:700}.im-package-card h2{font-size:
 .saved{background:var(--lime);padding:8px 12px}
 .term button{line-height:1.3}.term b{display:block}
 .legal h2{font-size:22px;letter-spacing:-.015em;margin:32px 0 8px}.legal p{margin:0 0 12px}.legal .notice{margin:16px 0 0}.faq a{color:var(--lime)}
+.legal a,.intro a{color:var(--lime)}.intro a{overflow-wrap:anywhere}

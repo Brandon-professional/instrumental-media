@@ -93,6 +93,7 @@ function home() {
   <section class="band" id="questions"><h2>Before you ask</h2><div class="faq">
     <details open><summary>Can I start with one project and move to a plan?</summary><p>Yes. Book a single project first, then pick a monthly pace if you want more of it.</p></details>
     <details><summary>Do I have to commit?</summary><p>No. Go month to month and every plan is ${pct(true)} the price of the same single projects. Commit to 3 months and it’s ${pct(false)}, then carries on month to month.</p></details>
+    <details><summary>What if I leave a 3-month plan early?</summary><p>If you stayed a month or more, the months you used are charged at the month-to-month price. If you leave before one full month, that month is charged at the full single-project price. <a href="#/cancellation">Read the cancellation policy</a></p></details>
     <details><summary>What if I don’t send enough footage for my clips?</summary><p>You get a credit for each clip we couldn’t make. Credits last 30 days, and you can hold up to two weeks’ worth. If we miss a delivery when you sent enough on time, we owe you the clips or a refund. <a href="#/terms">Read the plan terms</a></p></details>
     <details><summary>Can I pause my plan?</summary><p>Yes, with advance notice. Paused months don’t count toward a 3-month minimum, so it ends that much later.</p></details>
     <details><summary>What if the weather is bad on shoot day?</summary><p>We move it at no charge. That covers wind and any other conditions that make flying unsafe.</p></details>
@@ -109,7 +110,7 @@ function recap(q) {
   <div class="recap big"><p class="price">${money(t.price + (tr ? tr.add : 0))}<small> a month${tax}${tr && tr.open ? ' + travel' : ''}</small></p>
     <p class="saved"><b>You save ${money(t.saves)} a month</b><span>${term()}, ${pct(st.flex)}</span></p>
     <p><b>${p.tab}: ${t.name}</b><span>${money(t.price)}</span></p>${tr ? `<p><b>Travel</b><span>${tr.text}</span></p>` : ''}
-    <ul>${t.gets.map(g => `<li>${g}</li>`).join('')}<li>2 rounds of revisions</li></ul><p class="fine">Draft plans and prices, not yet final.</p></div>
+    <ul>${t.gets.map(g => `<li>${g}</li>`).join('')}<li>2 rounds of revisions</li></ul>${st.flex ? '' : `<p class="fine">Leave early and the months you used are charged at the month-to-month price, ${money(planPrice(t.single, true))}. Leave before one full month and that month is the full ${money(t.single)}.</p>`}<p class="fine">Draft plans and prices, not yet final.</p></div>
   <div class="actions"><a class="button" href="${esc(IM_FLOWS.buildHash(q.flowId, 'quote', q.params))}">Request this plan</a><a class="button secondary" href="${esc(IM_FLOWS.buildHash(q.flowId, 'call', q.params))}">Talk it through on a call</a></div>
   <ul class="im-summary-list"><li><span><strong>${t.name}</strong> <span class="im-muted">${p.tab}, ${term().toLowerCase()}</span></span><a class="im-edit-link" href="#/plans">Change</a></li>${answers(q).map(x => `<li><span><strong>${esc(x.stepId === 'location' && !st.loc ? 'Location not set yet' : x.label)}</strong></span><a class="im-edit-link" href="${esc(IM_FLOWS.buildHash(q.flowId, x.stepIndex + 1, q.params))}">Change</a></li>`).join('')}</ul></section>`;
 }
@@ -134,7 +135,7 @@ const pages = {
 };
 const doc = (h, p) => () => `<a class="back" href="#/">← Home</a><section class="details"><h1>${h}</h1><p class="intro">${p}</p></section>`;
 for (const [k, [h, intro, parts]] of Object.entries(IM_LEGAL)) pages[k] = () => `<a class="back" href="#/">← Home</a><section class="details legal"><h1>${h}</h1><p class="intro">${intro}</p><p class="notice">Draft, not yet reviewed or in effect.</p>${parts.map(([t, ps]) => `<h2>${t}</h2>${ps.map(p => `<p>${p}</p>`).join('')}`).join('')}</section>`;
-pages.contact = doc('Contact', 'Contact details and a working form will be added before launch.');
+pages.contact = doc('Contact', `Email us at ${EMAIL}. We’re based in Phoenix.`);
 const TITLE = document.title;
 
 function render(first) {

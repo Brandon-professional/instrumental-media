@@ -20,8 +20,7 @@ Single prices appear in `plans.js` (list, plan totals and `customPlan`), `data.j
 ## Before launch
 
 - Approve prices, discounts and legal text; add the registered business name and effective dates.
-- Decide the terms for leaving a 3-month plan early.
-- Connect the request forms and add contact details.
+- Connect the request forms, and confirm contact@instrumental-media.co sends and receives.
 - Offer aerial work only once the Part 107 certificate, drone registration and insurance are held.
 - Replace the placeholder backdrops with real work.
 - Remove the draft labels.
