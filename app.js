@@ -2,7 +2,7 @@ const $ = s => document.querySelector(s);
 const app = $('#app'), nav = $('#nav'), menu = $('#menu');
 const money = n => '$' + n.toLocaleString('en-US');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const st = { who: 'agents', tier: { agents: 'twice', builders: 'twice', creators: 'videos' }, flex: false, mix: {}, ans: {}, loc: '', brief: '', name: '', contact: '', note: '' };
+const st = { who: 'agents', tier: { agents: 'twice', builders: 'twice', creators: 'videos' }, flex: false, mix: {}, ans: {}, loc: '', brief: '', name: '', email: '', phone: '', note: '' };
 const plan = () => {
   const p = IM_PLANS[st.who], id = st.tier[st.who];
   const t = id === 'custom' && st.mix[st.who] ? customPlan(st.who, st.mix[st.who]) : p.tiers.find(t => t.id === id) || p.tiers[1];
@@ -121,21 +121,31 @@ function request(call, q) {
   return `${q ? top3(IM_FLOWS.buildHash(q.flowId, 'summary', q.params), 'Back to your plan') : '<a class="back" href="#/plans">← Monthly plans</a>'}<section class="details"><h1>${call ? 'Design your plan on a call' : 'Request your plan'}</h1>
   ${call ? '<p class="intro">Tell us how to reach you. We’ll work out the mix, the schedule and the price together.</p>' : ''}
   ${t.empty ? '' : `<div class="recap">${call ? '<p>Your starting point. We can change any of it on the call.</p>' : ''}<p><b>${p.tab}: ${t.name}</b><span>${price}</span></p>${t.empty || t.call ? '' : `<p>${term()}</p>`}<p>${t.gets.join(' · ')}</p>${q ? `<p>${answers(q).filter(x => x.stepId !== 'location' || st.loc).map(x => esc(x.label)).join(' · ')}</p>` : ''}</div>`}
-  <form id="req"><label for="r-name">Name</label><input id="r-name" name="name" autocomplete="name" value="${esc(st.name)}">
-  <label for="r-contact">${call ? 'Phone, or email to set a time' : 'Email or phone'}</label><input id="r-contact" name="contact" value="${esc(st.contact)}">
-  ${call ? `<label for="r-note">${q ? 'When is a good time to talk?' : 'What do you need, and when is a good time to talk?'}</label><textarea id="r-note" name="note" rows="3">${esc(st.note)}</textarea>` : ''}
-  <button class="button">${call ? 'Preview call request' : 'Preview request'}</button><p id="fb" aria-live="polite"></p></form>
-  <p class="notice">This is a draft. The form isn’t connected, so nothing is sent.</p></section>`;
+  ${requestForm({ kind: call ? 'Plan call request' : 'Plan request', call, project: t.empty ? '' : `${p.tab}: ${t.name}, ${price}${t.call ? '' : ', ' + term()}`,
+    details: [t.empty ? '' : t.gets.join('; '), ...(q ? answers(q).filter(x => x.stepId !== 'location' || st.loc).map(x => x.stepId + ': ' + x.label) : [])].filter(Boolean).join('\n'),
+    note: !call ? 'Anything to add? (optional)' : q ? 'When is a good time to talk?' : 'What do you need, and when is a good time to talk?', button: call ? 'Request a call' : 'Send request' })}
+  <p class="notice">This is a request, not a booking. Prices are drafts, and we confirm the final price before you pay anything. <a href="#/terms">Terms</a></p></section>`;
+}
+// Request a quote or a call for a single project.
+function singleRequest(q) {
+  const flow = IM_DATA.flows[q.flowId], call = q.stage === 'call', est = IM_FLOWS.buildEstimate(flow, q.params, IM_FLOWS.resolvePlaceholderPackage(flow, q.params, IM_DATA));
+  const list = answers(q), other = call ? 'quote' : 'call';
+  return `${top3(IM_FLOWS.buildHash(q.flowId, 'summary', q.params), 'Back to your estimate')}<section class="details"><h1>${call ? 'Request a call' : 'Request a quote'}</h1>
+  <div class="recap"><p><b>${esc(flow.title)}</b><span>${esc(est.headline)}</span></p><p>${list.map(x => esc(x.label)).join(' · ')}</p></div>
+  ${requestForm({ kind: call ? 'Call request' : 'Quote request', call, project: `${flow.title}, ${est.headline}`, details: [...list.map(x => x.stepId + ': ' + x.label), ...est.lines.map(l => l.label + ': ' + l.amount)].join('\n'),
+    loc: IM_FLOWS.isCaptureFlow(flow, q.params) ? IM_FLOWS.getMemoryNote(flow.id, 'shoot_location') : null, note: call ? 'When is a good time to talk?' : 'Anything to add? (optional)', button: call ? 'Request a call' : 'Send request' })}
+  <p class="notice">This is a request, not a booking. Prices are drafts, and we confirm the final price before you pay anything. <a href="#/terms">Terms</a></p>
+  <p><a class="back" href="${esc(IM_FLOWS.buildHash(q.flowId, other, q.params))}">${call ? 'Request a written quote instead' : 'Talk it through on a call instead'}</a></p></section>`;
 }
 const chooser = (h, items) => `<a class="back" href="#/single">← Single projects</a><section><h1>${h}</h1><div class="choices">${items.map(([l, u]) => `<a class="choice" href="#/${u}"><strong>${l}</strong></a>`).join('')}</div></section>`;
 const pages = {
   'choose-editing': () => chooser('What are we editing?', [['YouTube', 'editing/youtube'], ['Short film', 'editing/short-film'], ['Social clips', 'editing/social'], ['Something else', 'custom']]),
   'choose-capture': () => chooser('What are we capturing?', [['Real estate', 'real-estate'], ['Video shoot', 'videography'], ['Aerial', 'real-estate/aerial'], ['Something else', 'custom']]),
-  'plan-call': () => request(true)
+  'plan-call': () => request(true),
+  about: aboutPage,
+  contact: () => `<a class="back" href="#/">← Home</a><section class="details"><h1>Contact</h1><p class="intro">Send a message, or email us at ${EMAIL}. We’re based in Phoenix.</p>${requestForm({ kind: 'Message', note: 'Message', noteRequired: true, button: 'Send message' })}</section>`
 };
-const doc = (h, p) => () => `<a class="back" href="#/">← Home</a><section class="details"><h1>${h}</h1><p class="intro">${p}</p></section>`;
 for (const [k, [h, intro, parts]] of Object.entries(IM_LEGAL)) pages[k] = () => `<a class="back" href="#/">← Home</a><section class="details legal"><h1>${h}</h1><p class="intro">${intro}</p><p class="notice">Draft, not yet reviewed or in effect.</p>${parts.map(([t, ps]) => `<h2>${t}</h2>${ps.map(p => `<p>${p}</p>`).join('')}`).join('')}</section>`;
-pages.contact = doc('Contact', `Email us at ${EMAIL}. We’re based in Phoenix.`);
 const TITLE = document.title;
 
 function render(first) {
@@ -157,11 +167,13 @@ function render(first) {
       const q = IM_FLOWS.parseHash(location.hash);
       st.ans[st.who] = q.params;
       if (q.stage === 'summary') app.innerHTML = recap(q); else if (q.stage !== 'step') app.innerHTML = request(q.stage === 'call', q);
-    } else if (/\/summary(\?|$)/.test(location.hash)) $('#app .details').insertAdjacentHTML('beforeend', '<a class="upsell" href="#/plans"><b>Need this more than once?</b> See what it costs on a monthly plan</a>');
+    } else if (/\/(quote|call)(\?|$)/.test(location.hash)) app.innerHTML = singleRequest(IM_FLOWS.parseHash(location.hash));
+    else if (/\/summary(\?|$)/.test(location.hash)) $('#app .details').insertAdjacentHTML('beforeend', '<a class="upsell" href="#/plans"><b>Need this more than once?</b> See what it costs on a monthly plan</a>');
   }
   if (!first) { app.focus({ preventScroll: true }); scrollTo(0, 0); }
 }
 app.addEventListener('click', e => {
+  const go = e.target.closest('[data-plan]'); if (go) st.who = go.dataset.plan;
   if (e.target.closest('.im-restart')) { IM_FLOWS.clearMemoryNotes(); opened.clear(); st.ans = {}; st.loc = st.brief = st.note = ''; }
   const b = e.target.closest('[data-who],[data-tier],[data-step],[data-term]'); if (!b || b.getAttribute('aria-disabled') === 'true') return;
   if (b.dataset.who) st.who = b.dataset.who;
@@ -174,8 +186,11 @@ app.addEventListener('click', e => {
   }
   const id = b.id; $('#builder').innerHTML = builder(); document.getElementById(id).focus({ preventScroll: true });
 });
-app.addEventListener('input', e => { if (e.target.closest('#req')) st[e.target.name] = e.target.value; });
-app.addEventListener('submit', e => { if (e.target.id === 'req') { e.preventDefault(); $('#fb').textContent = 'Looks good. In the live site this would be sent; nothing was sent from this draft.'; } });
+app.addEventListener('input', e => {
+  if (!e.target.closest('#req') || e.target.name === 'company-site') return;
+  if (e.target.name === 'location') IM_FLOWS.setMemoryNote(IM_FLOWS.parseHash(location.hash).flowId, 'shoot_location', e.target.value); else st[e.target.name] = e.target.value;
+});
+app.addEventListener('submit', e => { if (e.target.id === 'req') { e.preventDefault(); sendRequest(e.target); } });
 // In-page links to the section already in the address bar should still scroll.
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#/"]'); if (a && a.getAttribute('href') === location.hash) render(); });
 addEventListener('hashchange', () => render());

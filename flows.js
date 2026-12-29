@@ -6,7 +6,6 @@
  * - One question at a time per service; URL hash updates at each step with no page reload.
  * - Custom request path has NO calculator and NO fixed package grid.
  * - Drone-first launch scope + clearly marked placeholder packages & booking terms.
- * - Preview only: no live form submission, no payment links, no external requests.
  */
 (function (root) {
   'use strict';
@@ -301,7 +300,7 @@
             stepIndex: i,
             stepId: 'location',
             label: locVal,
-            note: areaOpt ? 'Shoot location (kept in memory only)' : 'Shoot location (kept in memory only · travel to confirm)'
+            note: areaOpt ? 'Shoot location' : 'Shoot location (travel to confirm)'
           });
         }
         if (areaOpt) {
@@ -326,7 +325,7 @@
           stepIndex: i,
           stepId: step.id,
           label: noteVal,
-          note: 'Project note (kept in memory only)'
+          note: 'Project note'
         });
       }
     }
@@ -771,28 +770,6 @@
     };
   }
 
-  function formatSummaryText(flow, params, mode, data) {
-    var cfg = data || getData();
-    var lines = [];
-    lines.push('Instrumental Media — ' + flow.title + (mode === 'call' ? ' (Call Request Preview)' : ' (Quote Request Preview)'));
-    var answers = collectAnswers(flow, params);
-    for (var i = 0; i < answers.length; i++) {
-      lines.push('- ' + answers[i].stepId + ': ' + answers[i].label);
-    }
-    if (flow.id === 'stock' && params && params.subject === 'custom-shot') {
-      var stockLoc = getMemoryNote(flow.id, 'shoot_location');
-      lines.push('- location: ' + (stockLoc || 'Shoot location not entered yet (travel to confirm)'));
-    }
-    var pkg = resolvePlaceholderPackage(flow, params, cfg);
-    var est = buildEstimate(flow, params, pkg);
-    lines.push('- ' + est.headline);
-    for (var j = 0; j < est.lines.length; j++) {
-      lines.push('  * ' + est.lines[j].label + ': ' + est.lines[j].amount);
-    }
-    lines.push('Note: Draft only — not submitted. Final price confirmed before booking.');
-    return lines.join('\n');
-  }
-
   function renderProgress(flow, stepIndex, totalSteps) {
     var current = stepIndex + 1;
     var pct = Math.round((current / totalSteps) * 100);
@@ -878,12 +855,12 @@
       '<p class="intro">' + escapeHtml(step.intro) + '</p>' +
       '<form class="im-location-form" data-im-location-form data-flow="' + escapeHtml(flow.id) + '" data-field="' + escapeHtml(step.id) + '" data-loc-field="' + escapeHtml(locField) + '" data-next="' + escapeHtml(String(nextTarget)) + '">' +
       '<div class="im-location-box">' +
-      '<label class="im-label" for="im-location-input">Project address, or city / ZIP (kept in memory only — never in the URL)</label>' +
+      '<label class="im-label" for="im-location-input">Project address, or city / ZIP</label>' +
       '<input id="im-location-input" class="im-input" type="text" maxlength="160" autocomplete="off" placeholder="' + escapeHtml(step.placeholder || '') + '" value="' + escapeHtml(currentLoc) + '">' +
-      '<p class="im-location-hint">Optional: select a provisional distance band below to preview the travel fee, or leave unselected to show “Travel to confirm” until exact road distance is calculated.</p>' +
+      '<p class="im-location-hint">Optional: select a provisional distance band below to see the travel fee, or leave unselected to show “Travel to confirm” until exact road distance is calculated.</p>' +
       '</div>' +
       '<fieldset class="im-location-fieldset">' +
-      '<legend class="im-label">Provisional travel band (optional in preview)</legend>' +
+      '<legend class="im-label">Provisional travel band (optional)</legend>' +
       '<div class="choices">' + bandCards + '</div>' +
       '</fieldset>' +
       '<div class="actions">' +
@@ -908,7 +885,7 @@
       '<h1>' + step.question + '</h1>' +
       '<p class="intro">' + escapeHtml(step.intro) + '</p>' +
       '<form class="im-note-form" data-im-note-form data-flow="' + escapeHtml(flow.id) + '" data-field="' + escapeHtml(step.id) + '" data-next="' + escapeHtml(String(nextTarget)) + '">' +
-      '<label class="im-label" for="im-step-note">Project brief (optional · kept in memory only, not in the URL)</label>' +
+      '<label class="im-label" for="im-step-note">Project brief (optional)</label>' +
       '<textarea id="im-step-note" class="im-textarea" rows="4" maxlength="400" placeholder="' + escapeHtml(step.placeholder || '') + '">' + escapeHtml(currentNote) + '</textarea>' +
       '<div class="actions">' +
       '<button type="submit" class="button">Continue to recap ↗</button>' +
@@ -1010,51 +987,6 @@
     );
   }
 
-  function renderEndpointStage(flow, parsed, cfg) {
-    var isCall = parsed.stage === 'call';
-    var headline = isCall
-      ? 'Let’s arrange a <em>quick call.</em>'
-      : 'Ready to request a <em>quote.</em>';
-    var intro = isCall
-      ? 'Preview of the call-request handoff. Contact intake and scheduling are not connected in this draft.'
-      : 'Preview of the quote-request handoff. Quote submission and invoicing are not connected in this draft.';
-    var altStage = isCall ? 'quote' : 'call';
-    var altLabel = isCall ? 'Switch to quote request' : 'Switch to arrange a call';
-    var altHref = buildHash(flow.id, altStage, parsed.params);
-    var recapText = formatSummaryText(flow, parsed.params, parsed.stage, cfg);
-    var showLocationInput = isCaptureFlow(flow, parsed.params);
-    var currentLoc = showLocationInput ? getMemoryNote(flow.id, 'shoot_location') : '';
-    var locationInputHtml = showLocationInput
-      ? '<div class="im-field-full"><label class="im-label" for="im-location-preview">Project address, or city / ZIP (preview field — kept in memory only, not sent)</label><input id="im-location-preview" class="im-input" type="text" maxlength="160" autocomplete="off" placeholder="e.g., 1234 E Camelback Rd, Phoenix, AZ 85014 — or Scottsdale / 85251" value="' + escapeHtml(currentLoc) + '"></div>'
-      : '';
-
-    return (
-      '<section class="details">' +
-      '<div class="eyebrow">' + escapeHtml(flow.eyebrow) + ' / ' + (isCall ? 'ARRANGE A CALL' : 'QUOTE REQUEST') + '</div>' +
-      '<h1>' + headline + '</h1>' +
-      '<p class="intro">' + escapeHtml(intro) + '</p>' +
-      '<div class="pill">' + escapeHtml(cfg.meta.previewBadge) + '</div>' +
-      '<form class="im-contact-preview" data-im-preview-form data-flow="' + escapeHtml(flow.id) + '" data-stage="' + escapeHtml(parsed.stage) + '">' +
-      '<div class="im-field-row">' +
-      '<div><label class="im-label" for="im-name">Your name (preview field)</label><input id="im-name" class="im-input" type="text" placeholder="Jordan Taylor" autocomplete="off"></div>' +
-      '<div><label class="im-label" for="im-contact">' + (isCall ? 'Phone or email (preview field)' : 'Email address (preview field)') + '</label><input id="im-contact" class="im-input" type="text" placeholder="' + (isCall ? '(602) 555-0100 or email' : 'you@example.com') + '" autocomplete="off"></div>' +
-      '</div>' +
-      locationInputHtml +
-      '<label class="im-label" for="im-recap-box">Captured project summary</label>' +
-      '<textarea id="im-recap-box" class="im-textarea" rows="5" readonly>' + escapeHtml(recapText) + '</textarea>' +
-      '<div class="actions">' +
-      '<button type="submit" class="button">' + (isCall ? 'Preview call request ↗' : 'Preview quote request ↗') + '</button>' +
-      '<button type="button" class="button secondary" data-im-copy>Copy project summary</button>' +
-      '<a class="button secondary" href="' + escapeHtml(altHref) + '">' + escapeHtml(altLabel) + '</a>' +
-      '</div>' +
-      '<p class="im-feedback" data-im-feedback aria-live="polite"></p>' +
-      '</form>' +
-      renderTermsBlock(cfg) +
-      '<p class="notice">' + escapeHtml(cfg.meta.paymentNotice) + ' ' + escapeHtml(cfg.meta.placeholderDisclaimer) + '</p>' +
-      '</section>'
-    );
-  }
-
   function objPair(key, val) {
     var o = {};
     o[key] = val;
@@ -1074,7 +1006,7 @@
         handled: false,
         html: '',
         backdrop: cfg.backdrops ? cfg.backdrops.default : null,
-        title: cfg.meta.brand + ' — Preview'
+        title: cfg.meta.brand + ''
       };
     }
 
@@ -1100,7 +1032,7 @@
     } else if (parsed.stage === 'summary') {
       bodyHtml = renderSummaryStage(flow, parsed, cfg);
     } else {
-      bodyHtml = renderEndpointStage(flow, parsed, cfg);
+      bodyHtml = ''; // app.js draws the request form
     }
 
     var backdrop = (cfg.backdrops && (cfg.backdrops[flow.backdropKey] || cfg.backdrops.default)) || null;
@@ -1113,7 +1045,7 @@
       parsed: parsed,
       html: navStrip + bodyHtml + backdropTag,
       backdrop: backdrop,
-      title: flow.title + ' — ' + cfg.meta.brand + ' (Preview)'
+      title: flow.title + ' — ' + cfg.meta.brand
     };
   }
 
@@ -1310,50 +1242,6 @@
         });
       }
     }
-
-    var previewForm = container.querySelector('[data-im-preview-form]');
-    if (previewForm) {
-      var feedback = previewForm.querySelector('[data-im-feedback]');
-      previewForm.addEventListener('submit', function (evt) {
-        evt.preventDefault();
-        if (feedback) {
-          feedback.textContent =
-            'Preview only: no request was sent and no payment or booking was created.';
-        }
-      });
-
-      var copyBtn = previewForm.querySelector('[data-im-copy]');
-      var recapBox = previewForm.querySelector('#im-recap-box');
-      var locPreviewInput = previewForm.querySelector('#im-location-preview');
-      if (locPreviewInput && recapBox) {
-        locPreviewInput.addEventListener('input', function () {
-          var flowId = previewForm.getAttribute('data-flow');
-          var stage = previewForm.getAttribute('data-stage');
-          setMemoryNote(flowId, 'shoot_location', locPreviewInput.value);
-          var cfg = getData();
-          if (cfg && cfg.flows && cfg.flows[flowId]) {
-            recapBox.value = formatSummaryText(cfg.flows[flowId], parsed.params, stage, cfg);
-          }
-        });
-      }
-      if (copyBtn && recapBox) {
-        copyBtn.addEventListener('click', function () {
-          var text = recapBox.value;
-          if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(
-              function () {
-                if (feedback) feedback.textContent = 'Project summary copied to clipboard (preview only).';
-              },
-              function () {
-                if (feedback) feedback.textContent = 'Select and copy the summary box above (preview only).';
-              }
-            );
-          } else if (feedback) {
-            feedback.textContent = 'Select and copy the summary box above (preview only).';
-          }
-        });
-      }
-    }
   }
 
   /* Main entry point for app.js:
@@ -1411,7 +1299,7 @@
     resolvePlaceholderPackage: resolvePlaceholderPackage,
     buildEstimate: buildEstimate,
     collectAnswers: collectAnswers,
-    formatSummaryText: formatSummaryText,
+    isCaptureFlow: isCaptureFlow,
     renderHTML: renderHTML,
     syncBackdrop: syncBackdrop,
     render: render,

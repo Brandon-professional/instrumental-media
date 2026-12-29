@@ -1,5 +1,5 @@
 /* Instrumental Media — draft site data and pricing
- * Preview only: no live publishing, domain registration, or payment links.
+ * Draft prices and terms. Payments are not connected.
  * Baseline service pricing, 2-round revision terms (approved Dec 22, 10:19 PM MST),
  * and 20-mile free travel zones (approved Dec 23, 1:49 PM MST). Backdrop photos remain Unsplash
  * placeholders until our own portfolio footage replaces them.
@@ -14,9 +14,9 @@
       mode: 'draft',
       launchStrategy: 'drone-first',
       previewBadge: 'DRAFT · PRICES NOT FINAL',
-      paymentNotice: 'Square invoicing planned for launch (not connected in this preview).',
+      paymentNotice: 'Payment is by Square invoice after we confirm the details.',
       placeholderDisclaimer:
-        'Draft site — quote submission, scheduling, and Square invoicing are not connected yet, and backdrop photos are temporary placeholders. Photo and aerial prices are quoted plus applicable Arizona tax.'
+        'Draft prices, not yet final. Backdrop images are AI-generated, not portfolio work. Photo and aerial prices are quoted plus applicable Arizona tax.'
     },
 
     /* Full-window backdrop slots per service (Unsplash — free for commercial
@@ -79,7 +79,7 @@
     /* Draft booking, travel, and revision terms. Shown pending final legal review.
      */
     bookingTermsPlaceholder: {
-      badge: 'BOOKING TERMS, TRAVEL & REVISIONS · PREVIEW (PENDING FINAL LEGAL REVIEW)',
+      badge: 'BOOKING TERMS, TRAVEL & REVISIONS · DRAFT (PENDING FINAL LEGAL REVIEW)',
       summaryNote:
         'Draft client terms shown pending final legal review before launch. Payments are not connected.',
       items: [
@@ -317,7 +317,7 @@
 
     /* One-question-at-a-time service flows.
      * Every step updates the URL hash without a page reload.
-     * Every path ends in a Quote Request or Arrange a Call preview screen.
+     * Every path ends in a Quote Request or Arrange a Call form.
      */
     flows: {
       'real-estate': {
@@ -681,7 +681,7 @@
           {
             id: 'timeline',
             question: 'Are you working toward a <em>deadline?</em>',
-            intro: 'Next step prepares your quote request or call preview.',
+            intro: 'Next you’ll see your estimate, and can request a quote or a call.',
             type: 'choice',
             options: [
               { value: 'festival-date', label: 'Specific festival or release date', note: 'Fixed milestone' },
@@ -781,7 +781,7 @@
           {
             id: 'delivery',
             question: 'What format works <em>best?</em>',
-            intro: 'Preview your summary and request a quote or call next.',
+            intro: 'Next you’ll see your summary, and can request a quote or a call.',
             type: 'choice',
             options: [
               { value: '4k-horizontal', label: '4K horizontal (16:9)', note: 'Standard widescreen delivery' },
@@ -831,7 +831,7 @@
           {
             id: 'brief',
             question: 'Want to share a quick <em>project note?</em>',
-            intro: 'Optional — jot down a few lines about your vision, or skip straight to the next step. Preview only: nothing is sent.',
+            intro: 'Optional — jot down a few lines about your vision, or skip straight to the next step.',
             type: 'note',
             placeholder: 'Example: Looking to combine aerial exterior shots with a 60-second brand story edit for a Phoenix launch…',
             skipLabel: 'Skip for now'
